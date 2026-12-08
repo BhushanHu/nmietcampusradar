@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CAMPUS RADAR — Student Division Signal Room.">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // THE SIGNAL ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/student/signal-room.css">
+</head>
+<body>
+  <div class="room-shell" id="signal-room-shell" data-preview="" data-confirming="false">
+    <!-- Subtle Atmospheric Grain Overlay -->
+    <div class="room-grain" aria-hidden="true"></div>
+
+    <!-- Top Minimal HUD Header -->
+    <header class="hud-topbar">
+      <div class="hud-topbar__left">
+        <a href="/" class="back-home" aria-label="Back to Campus Radar home">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <span>HOME</span>
+        </a>
+        <span class="hud-divider" aria-hidden="true">/</span>
+        <div class="hud-division">
+          <span class="hud-division__title">CAMPUS RADAR / STUDENT DIVISION</span>
+        </div>
+      </div>
+
+      <div class="hud-status" role="status" aria-label="System Status Online">
+        <span class="hud-status__dot" aria-hidden="true"></span>
+        <span>SYSTEM STATUS: ONLINE</span>
+      </div>
+    </header>
+
+    <!-- Main Interactive Signal Room Stage -->
+    <main class="room-main">
+      <div class="scene-viewport" id="scene-viewport">
+        <!-- Layered Industrial Signal Room SVG -->
+        <svg
+          class="signal-room-svg"
+          viewBox="0 0 1280 720"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-label="Underground industrial Signal Room with operator holding a telemetry scanner and three data cartridges on a metallic workbench"
+        >
+          <defs>
+            <!-- Faint Technical Wall Grid -->
+            <pattern id="room-wall-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18221B" stroke-width="0.8" stroke-opacity="0.7" />
+            </pattern>
+
+            <!-- Ceiling Ambient Light Cones -->
+            <linearGradient id="cone-grad-left" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B9FF38" stop-opacity="0.16" />
+              <stop offset="55%" stop-color="#18221B" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#090D0C" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="cone-grad-right" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F4F4EF" stop-opacity="0.09" />
+              <stop offset="50%" stop-color="#18221B" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#090D0C" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- Metallic Workbench Surface Gradient -->
+            <linearGradient id="bench-top-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#18221B" />
+              <stop offset="52%" stop-color="#131B16" />
+              <stop offset="100%" stop-color="#0C120E" />
+            </linearGradient>
+
+            <linearGradient id="bench-fascia-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#233127" />
+              <stop offset="100%" stop-color="#0B100D" />
+            </linearGradient>
+
+            <!-- Brushed Dark Cartridge Body -->
+            <linearGradient id="cart-metal-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222F26" />
+              <stop offset="55%" stop-color="#151E18" />
+              <stop offset="100%" stop-color="#0B100D" />
+            </linearGradient>
+
+            <!-- Scanner Emission Beam -->
+            <radialGradient id="scanner-pulse-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#B9FF38" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#B9FF38" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#B9FF38" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Room Ambient Wall Shadow Vignette -->
+            <radialGradient id="room-vignette" cx="52%" cy="48%" r="64%">
+              <stop offset="35%" stop-color="#090D0C" stop-opacity="0" />
+              <stop offset="100%" stop-color="#090D0C" stop-opacity="0.88" />
+            </radialGradient>
+          </defs>
+
+          <!-- 1. ROOM ARCHITECTURE & WALLS -->
+          <rect x="0" y="0" width="1280" height="720" fill="#090D0C" />
+          <rect x="0" y="0" width="1280" height="520" fill="url(#room-wall-grid)" opacity="0.55" />
+
+          <!-- Perspective Back Wall & Side Concrete Wall -->
+          <polygon points="0,0 265,92 265,515 0,610" fill="#0D1310" stroke="#1B271F" stroke-width="1.2" />
+          <polygon points="265,92 1280,92 1280,515 265,515" fill="#0B100D" stroke="#1B271F" stroke-width="1.2" />
+          <!-- Industrial Floor -->
+          <polygon points="0,610 265,515 1280,515 1280,720 0,720" fill="#070A09" />
+
+          <!-- Wall Panel Seams & Architectural Ribs -->
+          <g stroke="#18221B" stroke-width="1">
+            <line x1="440" y1="92" x2="440" y2="515" />
+            <line x1="640" y1="92" x2="640" y2="515" />
+            <line x1="840" y1="92" x2="840" y2="515" />
+            <line x1="1040" y1="92" x2="1040" y2="515" />
+            <line x1="265" y1="210" x2="1280" y2="210" stroke-dasharray="4 8" />
+            <line x1="265" y1="395" x2="1280" y2="395" />
+          </g>
+
+          <!-- Overhead Conduit Pipes & Ceiling Structure -->
+          <g stroke="#202D24" stroke-width="3" fill="none">
+            <path d="M0 44 H1280" />
+            <path d="M0 60 H980 L1025 92" />
+            <path d="M265 92 L265 515" stroke="#243329" stroke-width="1.5" />
+          </g>
+
+          <!-- Background Server / Telemetry Rack Silhouettes (Left Back Wall) -->
+          <g class="bg-machinery" opacity="0.72">
+            <rect x="44" y="138" width="136" height="392" fill="#0B110D" stroke="#1E2C22" stroke-width="1.2" />
+            <line x1="56" y1="180" x2="168" y2="180" stroke="#1B271F" stroke-width="1" />
+            <line x1="56" y1="260" x2="168" y2="260" stroke="#1B271F" stroke-width="1" />
+            <line x1="56" y1="340" x2="168" y2="340" stroke="#1B271F" stroke-width="1" />
+            <line x1="56" y1="420" x2="168" y2="420" stroke="#1B271F" stroke-width="1" />
+            <!-- Subtle status slits -->
+            <rect x="64" y="156" width="14" height="3" fill="#B9FF38" opacity="0.45" />
+            <rect x="84" y="156" width="8" height="3" fill="#3B5142" />
+            <rect x="64" y="236" width="10" height="3" fill="#3B5142" />
+            <rect x="64" y="316" width="16" height="3" fill="#B9FF38" opacity="0.3" />
+          </g>
+
+          <!-- Background Wall Telemetry Bay & Louvers (Right Back Wall) -->
+          <g opacity="0.58">
+            <rect x="676" y="128" width="290" height="106" fill="#0D1410" stroke="#1C2920" stroke-width="1" />
+            <g stroke="#1C2920" stroke-width="1.5">
+              <line x1="696" y1="148" x2="946" y2="148" />
+              <line x1="696" y1="162" x2="946" y2="162" />
+              <line x1="696" y1="176" x2="946" y2="176" />
+              <line x1="696" y1="190" x2="946" y2="190" />
+              <line x1="696" y1="204" x2="946" y2="204" />
+              <line x1="696" y1="218" x2="946" y2="218" />
+            </g>
+            <!-- Faint Wall Stencil -->
+            <text x="1030" y="160" fill="#2A3B2F" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">LAB // SEC-04</text>
+            <text x="1030" y="178" fill="#223127" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="2">SIGNAL ROOM</text>
+          </g>
+
+          <!-- Recessed Ceiling Light Fixtures & Ambient Cones -->
+          <rect x="295" y="88" width="130" height="6" fill="#B9FF38" opacity="0.45" />
+          <polygon points="295,94 425,94 565,540 165,540" fill="url(#cone-grad-left)" />
+
+          <rect x="740" y="88" width="160" height="5" fill="#F4F4EF" opacity="0.24" />
+          <polygon points="740,93 900,93 1150,535 555,535" fill="url(#cone-grad-right)" />
+
+          <!-- Subtle Floating Atmospheric Dust Motes -->
+          <g class="dust-motes" fill="#B9FF38" opacity="0.28">
+            <circle class="mote mote--1" cx="340" cy="210" r="1.4" />
+            <circle class="mote mote--2" cx="430" cy="285" r="1.1" />
+            <circle class="mote mote--3" cx="595" cy="195" r="1.3" />
+            <circle class="mote mote--4" cx="765" cy="245" r="1.2" />
+            <circle class="mote mote--5" cx="890" cy="310" r="1.4" />
+            <circle class="mote mote--6" cx="680" cy="370" r="1.0" />
+          </g>
+
+          <!-- Room Flash Lighting Response Layer (triggered on click confirm) -->
+          <rect class="room-confirm-flash" x="0" y="0" width="1280" height="720" fill="#B9FF38" opacity="0" />
+
+          <!-- 2. METALLIC WORKBENCH (Foreground Right/Center) -->
+          <g class="workbench-group">
+            <!-- Floor Shadow Under Workbench -->
+            <ellipse cx="795" cy="676" rx="455" ry="26" fill="#040605" opacity="0.88" />
+
+            <!-- Heavy Industrial Support Legs -->
+            <polygon points="390,582 430,582 422,676 382,676" fill="#0E1410" stroke="#1E2C22" stroke-width="1.2" />
+            <polygon points="1130,572 1172,572 1180,672 1138,672" fill="#0D130F" stroke="#1E2C22" stroke-width="1.2" />
+            <rect x="422" y="618" width="716" height="12" fill="#0B100D" stroke="#18221B" stroke-width="1" />
+
+            <!-- Workbench Top Surface (Side-Angle 3/4 Perspective) -->
+            <polygon
+              points="375,442 1182,434 1244,548 326,558"
+              fill="url(#bench-top-grad)"
+              stroke="#2C3D31"
+              stroke-width="1.5"
+            />
+
+            <!-- Subtle Technical Grid Lines on Workbench Surface -->
+            <g stroke="#223127" stroke-width="0.9" opacity="0.85">
+              <line x1="450" y1="441" x2="424" y2="557" />
+              <line x1="680" y1="439" x2="668" y2="554" />
+              <line x1="910" y1="437" x2="914" y2="551" />
+              <line x1="1125" y1="435" x2="1158" y2="549" />
+              <line x1="354" y1="496" x2="1212" y2="488" stroke-dasharray="4 6" />
+            </g>
+
+            <!-- Front Beveled Steel Fascia -->
+            <polygon
+              points="326,558 1244,548 1244,586 326,596"
+              fill="url(#bench-fascia-grad)"
+              stroke="#2F4234"
+              stroke-width="1.4"
+            />
+            <line x1="340" y1="572" x2="1230" y2="562" stroke="#18221B" stroke-width="1" />
+
+            <!-- Recessed Metallic Docking Bays on Workbench -->
+            <!-- Bay 01 -->
+            <g class="bench-bay bench-bay--1" transform="translate(565, 495)">
+              <polygon points="-76,-28 74,-29 84,26 -84,27" fill="#090D0C" stroke="#28382D" stroke-width="1.2" />
+              <polygon points="-64,-18 62,-19 69,16 -69,17" fill="#0C120E" stroke="#1E2C22" stroke-width="1" />
+              <rect class="bay-led" x="-52" y="19" width="28" height="3" fill="#B9FF38" opacity="0.45" />
+              <text x="-58" y="-5" fill="#2A3C2F" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.5">BAY // 01</text>
+            </g>
+
+            <!-- Bay 02 -->
+            <g class="bench-bay bench-bay--2" transform="translate(795, 492)">
+              <polygon points="-76,-28 74,-29 84,26 -84,27" fill="#090D0C" stroke="#28382D" stroke-width="1.2" />
+              <polygon points="-64,-18 62,-19 69,16 -69,17" fill="#0C120E" stroke="#1E2C22" stroke-width="1" />
+              <rect class="bay-led" x="-52" y="19" width="28" height="3" fill="#3B8C52" opacity="0.55" />
+              <text x="-58" y="-5" fill="#2A3C2F" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.5">BAY // 02</text>
+            </g>
+
+            <!-- Bay 03 -->
+            <g class="bench-bay bench-bay--3" transform="translate(1025, 489)">
+              <polygon points="-76,-28 74,-29 84,26 -84,27" fill="#090D0C" stroke="#28382D" stroke-width="1.2" />
+              <polygon points="-64,-18 62,-19 69,16 -69,17" fill="#0C120E" stroke="#1E2C22" stroke-width="1" />
+              <rect class="bay-led" x="-52" y="19" width="28" height="3" fill="#F4F4EF" opacity="0.45" />
+              <text x="-58" y="-5" fill="#2A3C2F" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.5">BAY // 03</text>
+            </g>
+          </g>
+
+          <!-- 3. THE OPERATOR (Left Side — Torso, Profile & Back Scanner Shell) -->
+          <g class="operator-rig">
+            <!-- Ground Contact Shadow -->
+            <ellipse cx="225" cy="672" rx="92" ry="18" fill="#040605" opacity="0.9" />
+
+            <!-- Articulated Torso & Hooded Profile -->
+            <g class="operator-torso">
+              <!-- Legs / Industrial Cargo Silhouette -->
+              <path d="M174 475 L154 666 L198 666 L214 490 Z" fill="#0D120F" stroke="#1E2B22" stroke-width="1.2" />
+              <path d="M222 480 L236 666 L278 666 L264 475 Z" fill="#101713" stroke="#1E2B22" stroke-width="1.2" />
+
+              <!-- Support Left Arm (tucked slightly back/relaxed) -->
+              <path d="M188 286 L154 378 L178 418 L198 408 L184 372 L208 302 Z" fill="#111814" stroke="#243329" stroke-width="1.2" />
+
+              <!-- Industrial Jacket Torso -->
+              <path
+                d="M176 266 C188 250 248 252 272 274 L286 478 L166 482 Z"
+                fill="#141D17"
+                stroke="#293A2E"
+                stroke-width="1.4"
+              />
+              <!-- Jacket Structural Seam & Chest Harness Strap -->
+              <path d="M222 260 L236 478" stroke="#1D2A21" stroke-width="1.5" />
+              <path d="M182 318 L276 346" stroke="#0B100D" stroke-width="8" />
+              <path d="M182 318 L276 346" stroke="#314436" stroke-width="1" />
+              <rect x="234" y="328" width="16" height="12" fill="#18221B" stroke="#B9FF38" stroke-width="0.9" opacity="0.7" />
+
+              <!-- High Collar & Hooded Side Profile (Face Shadowed, Visor Highlight) -->
+              <path
+                d="M192 254 C180 218 188 176 226 168 C258 162 278 186 276 218 L280 236 L266 248 L266 268 L196 266 Z"
+                fill="#18221B"
+                stroke="#2F4234"
+                stroke-width="1.4"
+              />
+              <!-- Shadowed Face Contour -->
+              <path
+                d="M244 196 L268 198 L276 218 L268 232 L266 246 L244 246 Z"
+                fill="#090D0C"
+              />
+              <!-- Subtle Technical Visor / Rim Accent -->
+              <path d="M250 205 L273 207 L270 214 L248 212 Z" fill="#B9FF38" opacity="0.58" />
+              <path d="M192 246 L268 256 L264 274 L188 268 Z" fill="#101713" stroke="#28382D" stroke-width="1.2" />
+            </g>
+
+            <!-- Articulated Primary Arm & Scanner Back Shell -->
+            <g class="operator-arm-upper">
+              <!-- Upper Sleeve -->
+              <path
+                d="M236 276 C252 272 266 282 272 302 L292 372 L252 384 L232 308 Z"
+                fill="#18221B"
+                stroke="#2D3F32"
+                stroke-width="1.3"
+              />
+
+              <g class="operator-arm-fore">
+                <!-- Forearm Sleeve -->
+                <path
+                  d="M254 374 L290 364 L356 348 L362 376 L282 400 Z"
+                  fill="#151E18"
+                  stroke="#2B3D30"
+                  stroke-width="1.3"
+                />
+
+                <!-- Handheld Futuristic Signal-Scanning Device (Back/Docking Cavity Layer) -->
+                <g class="scanner-chassis" transform="translate(352, 304) rotate(-8)">
+                  <!-- Ergonomic Vertical Instrument Handle -->
+                  <path d="M14 48 L36 48 L30 82 L8 82 Z" fill="#101713" stroke="#2F4234" stroke-width="1.2" />
+                  <!-- Main Analyzer Body Shell -->
+                  <polygon
+                    points="0,12 18,0 102,0 114,14 114,48 98,56 8,56 0,46"
+                    fill="#121A15"
+                    stroke="#364C3D"
+                    stroke-width="1.4"
+                  />
+                  <!-- Top Cartridge Docking Recess -->
+                  <polygon points="22,0 82,0 78,16 26,16" fill="#070A09" stroke="#B9FF38" stroke-width="0.9" stroke-opacity="0.45" />
+                  <!-- Gold/Lime Contact Pins Inside Dock -->
+                  <g stroke="#B9FF38" stroke-width="1.4" opacity="0.65">
+                    <line x1="36" y1="12" x2="36" y2="16" />
+                    <line x1="44" y1="12" x2="44" y2="16" />
+                    <line x1="52" y1="12" x2="52" y2="16" />
+                    <line x1="60" y1="12" x2="60" y2="16" />
+                    <line x1="68" y1="12" x2="68" y2="16" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 4. THREE PHYSICAL DATA CARTRIDGES (Movable Layer: Dock Smoothly Into Scanner) -->
+          <!-- CARTRIDGE 01: SUBMIT A REPORT (Acid Lime) -->
+          <g class="cartridge-anchor" transform="translate(565, 488)">
+            <g class="cartridge-mover cartridge-mover--1" id="cartridge-1">
+              <!-- Contact shadow on bench (fades as cartridge lifts) -->
+              <ellipse class="cartridge-shadow" cx="0" cy="24" rx="58" ry="10" fill="#040605" opacity="0.82" />
+              <!-- Isometric/3D Metallic Data Cartridge Shell -->
+              <g class="cartridge-body">
+                <polygon
+                  points="-52,-22 50,-22 60,-6 60,18 -58,18 -58,-6"
+                  fill="url(#cart-metal-grad)"
+                  stroke="#364C3D"
+                  stroke-width="1.4"
+                />
+                <!-- Top Chamfered Bevel -->
+                <polygon points="-52,-22 50,-22 56,-12 -55,-12" fill="#212E25" stroke="#2D3E32" stroke-width="0.8" />
+                <!-- Contact Connector Notch -->
+                <rect x="-24" y="-26" width="48" height="5" fill="#0B100D" stroke="#B9FF38" stroke-width="0.9" />
+                <!-- Illuminated Identification Strip (Acid Lime) -->
+                <rect class="cartridge-strip" x="-48" y="-4" width="96" height="5" fill="#B9FF38" opacity="0.68" />
+                <!-- Engraved Code & Label -->
+                <text x="-48" y="12" fill="#F4F4EF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4">CR-01</text>
+                <text x="-10" y="12" fill="#B9FF38" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" letter-spacing="0.8">SUBMIT</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- CARTRIDGE 02: MY REPORTS (Industrial Green) -->
+          <g class="cartridge-anchor" transform="translate(795, 485)">
+            <g class="cartridge-mover cartridge-mover--2" id="cartridge-2">
+              <ellipse class="cartridge-shadow" cx="0" cy="24" rx="58" ry="10" fill="#040605" opacity="0.82" />
+              <g class="cartridge-body">
+                <polygon
+                  points="-52,-22 50,-22 60,-6 60,18 -58,18 -58,-6"
+                  fill="url(#cart-metal-grad)"
+                  stroke="#314938"
+                  stroke-width="1.4"
+                />
+                <polygon points="-52,-22 50,-22 56,-12 -55,-12" fill="#1C2920" stroke="#2C4133" stroke-width="0.8" />
+                <rect x="-24" y="-26" width="48" height="5" fill="#0B100D" stroke="#47A863" stroke-width="0.9" />
+                <!-- Illuminated Identification Strip (Industrial Green) -->
+                <rect class="cartridge-strip" x="-48" y="-4" width="96" height="5" fill="#47A863" opacity="0.72" />
+                <text x="-48" y="12" fill="#F4F4EF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4">CR-02</text>
+                <text x="-10" y="12" fill="#77C98E" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" letter-spacing="0.8">REPORTS</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- CARTRIDGE 03: PROFILE (Off-White & Acid Lime) -->
+          <g class="cartridge-anchor" transform="translate(1025, 482)">
+            <g class="cartridge-mover cartridge-mover--3" id="cartridge-3">
+              <ellipse class="cartridge-shadow" cx="0" cy="24" rx="58" ry="10" fill="#040605" opacity="0.82" />
+              <g class="cartridge-body">
+                <polygon
+                  points="-52,-22 50,-22 60,-6 60,18 -58,18 -58,-6"
+                  fill="url(#cart-metal-grad)"
+                  stroke="#46544A"
+                  stroke-width="1.4"
+                />
+                <polygon points="-52,-22 50,-22 56,-12 -55,-12" fill="#242E27" stroke="#3B4940" stroke-width="0.8" />
+                <rect x="-24" y="-26" width="48" height="5" fill="#0B100D" stroke="#F4F4EF" stroke-width="0.9" />
+                <!-- Illuminated Identification Strip (Off-White + Acid Lime Dual Split) -->
+                <rect class="cartridge-strip" x="-48" y="-4" width="68" height="5" fill="#F4F4EF" opacity="0.8" />
+                <rect class="cartridge-strip cartridge-strip--sub" x="23" y="-4" width="25" height="5" fill="#B9FF38" opacity="0.82" />
+                <text x="-48" y="12" fill="#F4F4EF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.4">CR-03</text>
+                <text x="-10" y="12" fill="#F4F4EF" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" letter-spacing="0.8">PROFILE</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- 5. SCANNER FOREGROUND SHELL, MICRO-OLED DISPLAY & GLOVED HAND (Overlaps docked cartridge edge realistically) -->
+          <g class="operator-rig operator-rig--fg">
+            <g class="operator-arm-upper">
+              <g class="operator-arm-fore">
+                <g class="scanner-chassis" transform="translate(352, 304) rotate(-8)">
+                  <!-- Front Docking Lip Collar -->
+                  <polygon points="16,10 88,10 92,22 12,22" fill="#1B261F" stroke="#394F40" stroke-width="1.2" />
+                  <!-- Micro-OLED Telemetry Readout Screen -->
+                  <rect x="14" y="26" width="54" height="22" fill="#070A09" stroke="#2D3F32" stroke-width="1" />
+                  <text class="scanner-oled-id" id="scanner-oled-id" x="19" y="36" fill="#B9FF38" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" letter-spacing="1">IDLE</text>
+                  <text class="scanner-oled-sub" id="scanner-oled-sub" x="19" y="44" fill="#8B9A8F" font-family="'JetBrains Mono', monospace" font-size="5.5" letter-spacing="0.8">AWAITING NODE</text>
+
+                  <!-- Twin Optical/RF Emitter Dishes (Clearly a telemetry scanner, NOT a weapon) -->
+                  <circle cx="92" cy="24" r="9" fill="#0B100D" stroke="#425C4A" stroke-width="1.2" />
+                  <circle class="scanner-lens" cx="92" cy="24" r="4" fill="#B9FF38" opacity="0.55" />
+                  <circle cx="92" cy="42" r="5" fill="#0B100D" stroke="#364B3D" stroke-width="1" />
+                  <circle cx="92" cy="42" r="2" fill="#B9FF38" opacity="0.4" />
+
+                  <!-- Expanding Light Pulse & Muzzle Burst on Click -->
+                  <polygon class="scanner-muzzle-flare" points="94,24 148,8 134,24 152,38 94,26" fill="#B9FF38" opacity="0" />
+                  <circle class="scanner-confirm-pulse" cx="92" cy="24" r="14" fill="url(#scanner-pulse-grad)" opacity="0" />
+                  <circle class="scanner-confirm-ring" cx="92" cy="24" r="12" fill="none" stroke="#B9FF38" stroke-width="2" opacity="0" />
+                  <circle class="scanner-confirm-ring scanner-confirm-ring--outer" cx="92" cy="24" r="12" fill="none" stroke="#B9FF38" stroke-width="1" opacity="0" />
+
+                  <!-- Operator's Gloved Hand Gripping Scanner Handle -->
+                  <path
+                    d="M4 44 C12 42 38 42 42 54 L36 74 C24 76 10 74 4 64 Z"
+                    fill="#1D2721"
+                    stroke="#34473A"
+                    stroke-width="1.3"
+                  />
+                  <line x1="12" y1="53" x2="34" y2="53" stroke="#0C110E" stroke-width="1.5" />
+                  <line x1="11" y1="60" x2="32" y2="60" stroke="#0C110E" stroke-width="1.5" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Atmospheric Vignette -->
+          <rect x="0" y="0" width="1280" height="720" fill="url(#room-vignette)" pointer-events="none" />
+        </svg>
+
+        <!-- Minimal Scene Interface Labels -->
+        <div class="room-prompt" aria-live="polite">
+          <div class="room-prompt__eyebrow">SELECT YOUR DESTINATION</div>
+          <div class="room-prompt__active" id="active-destination-readout">
+            <span class="readout-code" id="readout-code">STANDBY</span>
+            <span class="readout-sep" aria-hidden="true">//</span>
+            <span class="readout-label" id="readout-label">HOVER OR TAP A CARTRIDGE</span>
+          </div>
+        </div>
+
+        <!-- Stationary Interactive Cartridge Slots (Aligned over the 3 Workbench Bays on Desktop, Stacked Grid on Mobile) -->
+        <div class="cartridge-slots" role="group" aria-label="Data cartridge destination selector">
+          <button
+            type="button"
+            class="slot-btn slot-btn--1"
+            data-cartridge="1"
+            data-code="CR-01"
+            data-label="SUBMIT A REPORT"
+            data-route="/student/submit-report"
+            aria-pressed="false"
+          >
+            <span class="slot-btn__top">
+              <span class="slot-btn__id">CR-01</span>
+              <span class="slot-btn__led" aria-hidden="true"></span>
+            </span>
+            <span class="slot-btn__label">SUBMIT A REPORT</span>
+            <span class="slot-btn__hint">BROADCAST SIGNAL</span>
+          </button>
+
+          <button
+            type="button"
+            class="slot-btn slot-btn--2"
+            data-cartridge="2"
+            data-code="CR-02"
+            data-label="MY REPORTS"
+            data-route="/student/my-reports"
+            aria-pressed="false"
+          >
+            <span class="slot-btn__top">
+              <span class="slot-btn__id">CR-02</span>
+              <span class="slot-btn__led" aria-hidden="true"></span>
+            </span>
+            <span class="slot-btn__label">MY REPORTS</span>
+            <span class="slot-btn__hint">TRACK YOUR SIGNAL</span>
+          </button>
+
+          <button
+            type="button"
+            class="slot-btn slot-btn--3"
+            data-cartridge="3"
+            data-code="CR-03"
+            data-label="PROFILE"
+            data-route="/student/profile"
+            aria-pressed="false"
+          >
+            <span class="slot-btn__top">
+              <span class="slot-btn__id">CR-03</span>
+              <span class="slot-btn__led" aria-hidden="true"></span>
+            </span>
+            <span class="slot-btn__label">PROFILE</span>
+            <span class="slot-btn__hint">STUDENT IDENTITY</span>
+          </button>
+        </div>
+
+        <!-- Mobile / Touch Confirmation Action Bar (Appears clearly when a cartridge is tapped to preview) -->
+        <div class="touch-confirm-bar" id="touch-confirm-bar" hidden>
+          <div class="touch-confirm-bar__info">
+            <span class="touch-confirm-bar__code" id="touch-confirm-code">CR-01</span>
+            <span class="touch-confirm-bar__label" id="touch-confirm-label">SUBMIT A REPORT</span>
+          </div>
+          <button type="button" class="touch-confirm-bar__btn" id="touch-confirm-btn">
+            <span>ENTER PORTAL</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M4 16L16 4M16 4H7M16 4V13" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Minimal Division Index Strip -->
+    <footer class="hud-bottombar">
+      <div class="hud-index-item" data-index-id="1">
+        <span class="hud-index-num">01 /</span>
+        <span class="hud-index-text">BROADCAST SIGNAL</span>
+      </div>
+      <div class="hud-index-item" data-index-id="2">
+        <span class="hud-index-num">02 /</span>
+        <span class="hud-index-text">TRACK YOUR SIGNAL</span>
+      </div>
+      <div class="hud-index-item" data-index-id="3">
+        <span class="hud-index-num">03 /</span>
+        <span class="hud-index-text">STUDENT IDENTITY</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/student/signal-room.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CAMPUS RADAR — Every problem leaves a signal. We connect the dots.">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // YOUR CAMPUS. UNDER THE RADAR.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Architectural Industrial Background Layer -->
+  <div class="arch-bg" aria-hidden="true">
+    <div class="arch-grid" data-parallax="0.35"></div>
+    <svg class="arch-blueprint" data-parallax="0.65" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <!-- Diagonal structural datum lines -->
+      <line x1="0" y1="900" x2="540" y2="0" stroke="#18221B" stroke-width="1" />
+      <line x1="900" y1="900" x2="1440" y2="0" stroke="#18221B" stroke-width="1" />
+      <line x1="0" y1="220" x2="1440" y2="220" stroke="#18221B" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="0" y1="740" x2="1440" y2="740" stroke="#18221B" stroke-width="1" stroke-dasharray="2 10" />
+      <line x1="720" y1="0" x2="720" y2="900" stroke="#18221B" stroke-width="1" />
+      <!-- Architectural elevation frame markers -->
+      <path d="M48 80 H112 M48 80 V144" stroke="#28382D" stroke-width="1.25" />
+      <path d="M1392 80 H1328 M1392 80 V144" stroke="#28382D" stroke-width="1.25" />
+      <path d="M48 820 H112 M48 820 V756" stroke="#28382D" stroke-width="1.25" />
+      <path d="M1392 820 H1328 M1392 820 V756" stroke="#28382D" stroke-width="1.25" />
+      <!-- Drafting crosshairs -->
+      <g stroke="#2C3D31" stroke-width="1">
+        <path d="M712 220 H728 M720 212 V228" />
+        <path d="M712 740 H728 M720 732 V748" />
+        <path d="M352 450 H368 M360 442 V458" />
+        <path d="M1072 450 H1088 M1080 442 V458" />
+      </g>
+    </svg>
+    <div class="arch-noise"></div>
+  </div>
+
+  <div class="shell">
+    <!-- Minimal Brand Header -->
+    <header class="topbar">
+      <div class="brand" aria-label="Campus Radar">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="33" height="33" stroke="#2A392F" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="10.5" stroke="#F4F4EF" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="4.5" stroke="#B9FF38" stroke-width="1.5" />
+          <line x1="18" y1="3" x2="18" y2="11" stroke="#F4F4EF" stroke-width="1.25" />
+          <line x1="18" y1="25" x2="18" y2="33" stroke="#F4F4EF" stroke-width="1.25" />
+          <line x1="3" y1="18" x2="11" y2="18" stroke="#F4F4EF" stroke-width="1.25" />
+          <line x1="25" y1="18" x2="33" y2="18" stroke="#F4F4EF" stroke-width="1.25" />
+          <circle cx="24" cy="12" r="1.75" fill="#B9FF38" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">CAMPUS RADAR</span>
+          <span class="brand-code">UNIT // CR-01</span>
+        </div>
+      </div>
+
+      <div class="status-pill" role="status" aria-label="System Online">
+        <span class="status-led" aria-hidden="true"></span>
+        <span class="status-label">SYSTEM ONLINE</span>
+        <span class="status-code" aria-hidden="true">[01]</span>
+      </div>
+    </header>
+
+    <!-- Main Brutalist Editorial & Radar Canvas -->
+    <main class="stage">
+      <section class="hero-copy" aria-labelledby="hero-title">
+        <div class="kicker reveal-item" style="--delay: 0ms;">
+          <span class="kicker-tag">PROTOCOL // UNDERGROUND TELEMETRY</span>
+          <span class="kicker-rule" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="hero-title" class="hero-headline">
+          <span class="headline-line reveal-item" style="--delay: 90ms;">YOUR CAMPUS.</span>
+          <span class="headline-line headline-line--outline reveal-item" style="--delay: 190ms;">UNDER THE</span>
+          <span class="headline-line headline-line--accent reveal-item" style="--delay: 290ms;">
+            RADAR<span class="headline-dot">.</span>
+          </span>
+        </h1>
+
+        <p class="hero-subcopy reveal-item" style="--delay: 400ms;">
+          Every problem leaves a signal. <span class="subcopy-em">We connect the dots.</span>
+        </p>
+
+        <!-- Exactly TWO prominent navigation buttons: STUDENT and ADMIN -->
+        <nav class="role-nav reveal-item" aria-label="Access Portals" style="--delay: 520ms;">
+          <a href="/student" class="role-btn role-btn--student">
+            <span class="role-btn__meta">
+              <span class="role-btn__index">01 // FIELD NODE</span>
+              <span class="role-btn__corner" aria-hidden="true">+</span>
+            </span>
+            <span class="role-btn__main">
+              <span class="role-btn__label">STUDENT</span>
+              <svg class="role-btn__arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+                <path d="M5 19L19 5M19 5H8M19 5V16" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+              </svg>
+            </span>
+            <span class="role-btn__sub">BROADCAST SIGNAL</span>
+          </a>
+
+          <a href="/admin" class="role-btn role-btn--admin">
+            <span class="role-btn__meta">
+              <span class="role-btn__index">02 // OVERWATCH</span>
+              <span class="role-btn__corner" aria-hidden="true">+</span>
+            </span>
+            <span class="role-btn__main">
+              <span class="role-btn__label">ADMIN</span>
+              <svg class="role-btn__arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+                <path d="M5 19L19 5M19 5H8M19 5V16" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+              </svg>
+            </span>
+            <span class="role-btn__sub">INTERCEPT MATRIX</span>
+          </a>
+        </nav>
+      </section>
+
+      <!-- Right Column: Architectural NMIET Photographic Composition + Radar Intelligence Overlay -->
+      <section class="radar-stage" aria-label="Campus architectural radar observation">
+        <div class="campaign-canvas">
+          <!-- Top Editorial Campaign Bar -->
+          <div class="editorial-bar editorial-bar--top reveal-item" style="--delay: 140ms;">
+            <div class="editorial-bar__group">
+              <span class="ed-tag ed-tag--accent">FIELD REPORT // 001</span>
+              <span class="ed-sep" aria-hidden="true">/</span>
+              <span class="ed-tag">STRUCTURE DETECTED</span>
+            </div>
+            <span class="ed-tag ed-tag--code">CR / 09 / ALPHA</span>
+          </div>
+
+          <div class="editorial-body">
+            <!-- Vertical Rotated Streetwear Spine -->
+            <div class="editorial-spine reveal-item" style="--delay: 320ms;" aria-hidden="true">
+              <span>OBSERVATION SERIES</span>
+              <span class="spine-rule"></span>
+              <span>SECTOR 04</span>
+            </div>
+
+            <!-- Main Asymmetrical Photographic Plate -->
+            <div class="plate-frame" data-parallax="-0.38">
+              <!-- Architectural Corner Registration Brackets -->
+              <span class="reg-corner reg-corner--tl" aria-hidden="true"></span>
+              <span class="reg-corner reg-corner--tr" aria-hidden="true"></span>
+              <span class="reg-corner reg-corner--bl" aria-hidden="true"></span>
+              <span class="reg-corner reg-corner--br" aria-hidden="true"></span>
+
+              <!-- Original NMIET Building Photograph with Dark Editorial Grading & Print Textures -->
+              <div class="plate-photo-wrap">
+                <img
+                  src="assets/nmiet-campus.webp"
+                  alt="Nutan Maharashtra Institute of Engineering and Technology (NMIET) campus building under dark editorial radar surveillance"
+                  class="plate-photo"
+                  width="1024"
+                  height="768"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+                <div class="plate-grade" aria-hidden="true"></div>
+                <div class="plate-scrim" aria-hidden="true"></div>
+                <div class="plate-halftone" aria-hidden="true"></div>
+                <div class="plate-grain" aria-hidden="true"></div>
+              </div>
+
+              <!-- Restrained Futuristic Radar Overlay -->
+              <svg class="radar-overlay" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <pattern id="hud-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F4F4EF" stroke-width="0.6" stroke-opacity="0.065" />
+                  </pattern>
+
+                  <linearGradient id="overlay-beam-grad" x1="400" y1="120" x2="265" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#B9FF38" stop-opacity="0.13" />
+                    <stop offset="55%" stop-color="#B9FF38" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="#B9FF38" stop-opacity="0" />
+                  </linearGradient>
+
+                  <clipPath id="overlay-scope-clip">
+                    <circle cx="400" cy="246" r="224" />
+                  </clipPath>
+                </defs>
+
+                <!-- Fine Technical Grid Lines -->
+                <rect x="0" y="0" width="800" height="520" fill="url(#hud-grid)" />
+
+                <!-- Three Thin Concentric Radar Circles -->
+                <circle cx="400" cy="246" r="224" fill="none" stroke="#F4F4EF" stroke-width="0.75" stroke-opacity="0.22" stroke-dasharray="3 7" />
+                <circle cx="400" cy="246" r="154" fill="none" stroke="#B9FF38" stroke-width="0.85" stroke-opacity="0.26" />
+                <circle cx="400" cy="246" r="88" fill="none" stroke="#F4F4EF" stroke-width="0.75" stroke-opacity="0.18" />
+
+                <!-- Subtle Open-Center Crosshair (keeps NMIET signage & entrance unobstructed) -->
+                <g stroke="#F4F4EF" stroke-width="0.75" stroke-opacity="0.24">
+                  <line x1="152" y1="246" x2="312" y2="246" />
+                  <line x1="488" y1="246" x2="648" y2="246" />
+                  <line x1="400" y1="10" x2="400" y2="158" />
+                  <line x1="400" y1="334" x2="400" y2="482" />
+                </g>
+
+                <!-- Slowly Rotating Scanning Beam -->
+                <g clip-path="url(#overlay-scope-clip)">
+                  <g class="radar-beam">
+                    <!-- 42-degree trailing sector behind 0deg leading line -->
+                    <path d="M 400 246 L 400 22 A 224 224 0 0 0 250.1 79.5 Z" fill="url(#overlay-beam-grad)" />
+                    <line x1="400" y1="246" x2="400" y2="22" stroke="#B9FF38" stroke-width="1.25" stroke-opacity="0.78" />
+                  </g>
+                </g>
+
+                <!-- Restrained Acid-Lime Signal Points on Structural Anchors -->
+                <!-- Left blue structural tower (~276 deg -> ~6.9s on 9s sweep) -->
+                <g class="signal-node" style="--blip-delay: 6.9s;">
+                  <circle class="signal-ping" cx="176" cy="222" r="12" />
+                  <circle class="signal-core" cx="176" cy="222" r="3" />
+                  <path d="M168 222 H171 M181 222 H184 M176 214 V217 M176 227 V230" stroke="#B9FF38" stroke-width="0.85" opacity="0.7" />
+                </g>
+
+                <!-- Right blue tower (~81 deg -> ~2.03s on 9s sweep) -->
+                <g class="signal-node" style="--blip-delay: 2.03s;">
+                  <circle class="signal-ping" cx="610" cy="214" r="13" />
+                  <circle class="signal-core" cx="610" cy="214" r="3.2" />
+                  <rect x="603" y="207" width="14" height="14" fill="none" stroke="#B9FF38" stroke-width="0.8" opacity="0.55" />
+                </g>
+
+                <!-- Right wing structure (~92 deg -> ~2.3s on 9s sweep) -->
+                <g class="signal-node" style="--blip-delay: 2.3s;">
+                  <circle class="signal-ping" cx="702" cy="252" r="11" />
+                  <circle class="signal-core" cx="702" cy="252" r="2.75" />
+                </g>
+
+                <!-- Main entrance portico perimeter (~180 deg -> ~4.5s on 9s sweep) -->
+                <g class="signal-node" style="--blip-delay: 4.5s;">
+                  <circle class="signal-ping" cx="400" cy="346" r="12" />
+                  <circle class="signal-core" cx="400" cy="346" r="3" />
+                </g>
+              </svg>
+
+              <!-- Editorial HUD Annotations Layered Over Edges -->
+              <div class="hud-corner hud-corner--tl reveal-item" style="--delay: 420ms;">
+                <span class="hud-dot" aria-hidden="true"></span>
+                <span>VISUAL FEED ACTIVE</span>
+              </div>
+
+              <div class="hud-corner hud-corner--tr reveal-item" style="--delay: 480ms;">
+                <span>SCAN</span>
+                <strong id="live-azimuth">000°</strong>
+              </div>
+
+              <div class="hud-corner hud-corner--bl reveal-item" style="--delay: 540ms;">
+                <span>GRID // 400.0 · 246.0</span>
+              </div>
+
+              <div class="hud-corner hud-corner--br reveal-item" style="--delay: 600ms;">
+                <span>SECTOR 04 // LOCKED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Editorial Caption Strip -->
+          <div class="editorial-bar editorial-bar--bottom reveal-item" style="--delay: 640ms;">
+            <span class="ed-tag ed-tag--accent">CAMPUS INTELLIGENCE</span>
+            <span class="ed-building">NMIET // MAIN ACADEMIC BLOCK</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Infrastructure: Technical Info Strip + Animated Ticker -->
+    <footer class="bottom-deck">
+      <div class="telemetry-strip" aria-label="System telemetry identifiers">
+        <div class="telemetry-cell">
+          <span class="telemetry-key">SYS.ID</span>
+          <span class="telemetry-val">CR-09-ALPHA</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">COORDINATES</span>
+          <span class="telemetry-val">SECTOR 04 // 00°00'N 00°00'E</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">FREQUENCY</span>
+          <span class="telemetry-val">2.48 GHz // PASSIVE</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">UTC SYNC</span>
+          <span class="telemetry-val" id="live-utc">00:00:00 UTC</span>
+        </div>
+        <div class="telemetry-cell telemetry-cell--accent">
+          <span class="telemetry-key">STATUS</span>
+          <span class="telemetry-val">LOCKED</span>
+        </div>
+      </div>
+
+      <!-- Animated Ticker -->
+      <div class="ticker" aria-label="Operational capabilities">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>DETECTING PATTERNS</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+            <span>TRACKING ISSUES</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+            <span>CONNECTING SIGNALS</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+            <span>DETECTING PATTERNS</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+            <span>TRACKING ISSUES</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+            <span>CONNECTING SIGNALS</span>
+            <span class="ticker-sep" aria-hidden="true">//</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>DETECTING PATTERNS</span>
+            <span class="ticker-sep">//</span>
+            <span>TRACKING ISSUES</span>
+            <span class="ticker-sep">//</span>
+            <span>CONNECTING SIGNALS</span>
+            <span class="ticker-sep">//</span>
+            <span>DETECTING PATTERNS</span>
+            <span class="ticker-sep">//</span>
+            <span>TRACKING ISSUES</span>
+            <span class="ticker-sep">//</span>
+            <span>CONNECTING SIGNALS</span>
+            <span class="ticker-sep">//</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // CR-02 MY REPORTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/student/subpage.css">
+</head>
+<body>
+  <div class="board-bg" aria-hidden="true">
+    <div class="board-grid"></div>
+    <svg class="board-markings" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <line x1="0" y1="220" x2="1440" y2="220" stroke="#18221B" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="480" y1="0" x2="480" y2="900" stroke="#18221B" stroke-width="1" />
+      <line x1="960" y1="0" x2="960" y2="900" stroke="#18221B" stroke-width="1" />
+      <path d="M40 70 H96 M40 70 V126" stroke="#28382D" stroke-width="1.2" />
+      <path d="M1400 830 H1344 M1400 830 V774" stroke="#28382D" stroke-width="1.2" />
+    </svg>
+    <div class="board-grain"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="sub-header">
+      <nav class="sub-nav" aria-label="Portal navigation">
+        <a href="/student" class="nav-pill">← SIGNAL ROOM</a>
+        <a href="/student/submit-report" class="nav-pill">CR-01 // SUBMIT</a>
+        <a href="/student/my-reports" class="nav-pill nav-pill--active">CR-02 // MY REPORTS</a>
+        <a href="/student/profile" class="nav-pill">CR-03 // DOSSIER</a>
+        <a href="/" class="nav-pill nav-pill--ghost">HOME</a>
+      </nav>
+      <span class="sub-status">CARTRIDGE // CR-02</span>
+    </header>
+
+    <main class="sub-main">
+      <div class="case-header">
+        <div>
+          <div class="sub-kicker">02 / TRACK YOUR SIGNAL</div>
+          <h1 class="sub-title">MY REPORTS</h1>
+          <p class="sub-desc">Personal case archive of incident signals transmitted under your student clearance.</p>
+        </div>
+        <span class="evidence-tag">CASE ARCHIVE // PERSONAL</span>
+      </div>
+
+      <div id="auth-mount" hidden></div>
+
+      <div id="app-mount" hidden>
+        <div class="archive-toolbar">
+          <div class="archive-count" id="archive-count">LOADING CASE FILES...</div>
+          <a href="/student/submit-report" class="nav-pill">+ NEW INCIDENT</a>
+        </div>
+
+        <div id="archive-feedback" class="signal-feedback is-error" hidden></div>
+        <section id="reports-grid" class="report-grid" aria-label="Submitted reports archive"></section>
+      </div>
+    </main>
+
+    <footer class="sub-footer">CAMPUS RADAR / CASE ARCHIVE // CR-02</footer>
+  </div>
+
+  <!-- Permanent Delete Confirmation Modal -->
+  <div class="cr-modal-backdrop" id="delete-modal" hidden>
+    <div class="cr-modal cr-modal--error" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="cr-modal__kicker">CONFIRMATION REQUIRED // PERMANENT ACTION</div>
+      <h2 class="cr-modal__title" id="delete-modal-title">DELETE REPORT?</h2>
+      <p class="cr-modal__msg" id="delete-modal-msg">
+        Deleting a report is permanent and cannot be undone. Its case ID will never be reused.
+      </p>
+      <div class="cr-modal__actions">
+        <button type="button" class="action-btn" id="confirm-delete-btn" style="background:#FF4D4D;border-color:#FF4D4D;">PERMANENTLY DELETE</button>
+        <button type="button" class="action-btn action-btn--secondary" id="cancel-delete-btn">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/student/supabase-client.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const api = window.CampusRadarAPI;
+      const authMount = document.getElementById('auth-mount');
+      const appMount = document.getElementById('app-mount');
+
+      api.requireAuth({
+        authContainer: authMount,
+        appContainer: appMount,
+        onAuthenticated: (user) => initArchivePage(user),
+      });
+
+      function formatDate(isoString) {
+        try {
+          const d = new Date(isoString);
+          return d.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+          }).toUpperCase();
+        } catch {
+          return String(isoString || '');
+        }
+      }
+
+      function formatScore(score) {
+        const n = Number(score) || 0;
+        return n > 0 ? `+${n}` : String(n);
+      }
+
+      function initArchivePage(user) {
+        const grid = document.getElementById('reports-grid');
+        const countEl = document.getElementById('archive-count');
+        const feedbackEl = document.getElementById('archive-feedback');
+
+        const deleteModal = document.getElementById('delete-modal');
+        const deleteMsg = document.getElementById('delete-modal-msg');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+
+        let reports = [];
+        let pendingDelete = null;
+        let busyVoteIds = new Set();
+
+        const showError = (msg) => {
+          feedbackEl.textContent = msg;
+          feedbackEl.hidden = false;
+        };
+
+        const clearError = () => {
+          feedbackEl.hidden = true;
+          feedbackEl.textContent = '';
+        };
+
+        const renderReports = () => {
+          countEl.textContent = `ACTIVE CASES // ${reports.length} RECORD${reports.length === 1 ? '' : 'S'}`;
+          grid.innerHTML = '';
+
+          if (!reports.length) {
+            grid.innerHTML = `
+              <article class="panel-card" style="grid-column: 1 / -1;">
+                <div class="evidence-tag">ARCHIVE // EMPTY</div>
+                <p style="color: var(--ink-secondary); margin: 1rem 0;">
+                  No incident reports have been filed under your account yet.
+                </p>
+                <a href="/student/submit-report" class="action-btn">SUBMIT FIRST INCIDENT ↗</a>
+              </article>
+            `;
+            return;
+          }
+
+          reports.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'case-card';
+            card.dataset.reportId = String(item.id);
+
+            const isResolved = item.status === 'RESOLVED';
+            const isUnderReview = item.status === 'UNDER_REVIEW';
+            const statusClass = isResolved
+              ? 'status-badge--resolved'
+              : isUnderReview
+                ? 'status-badge--review'
+                : 'status-badge--unresolved';
+            const statusLabel = isResolved
+              ? 'RESOLVED'
+              : isUnderReview
+                ? 'UNDER REVIEW'
+                : 'UNRESOLVED';
+            const netScore = Number(item.net_score) || 0;
+            const myVote = Number(item.my_vote) || 0;
+            const titleText = `${item.category} — Wing ${item.wing} / ${item.location}`;
+
+            const photoMarkup = item.photo_url
+              ? `<img class="case-card__photo" src="${api.escapeHtml(item.photo_url)}" alt="Evidence photo for report #${api.escapeHtml(item.id)}" loading="lazy">`
+              : `<div class="case-card__no-photo">NO PHOTO ATTACHED</div>`;
+
+            card.innerHTML = `
+              <div class="case-card__top">
+                <span class="case-card__id">#${api.escapeHtml(item.id)}</span>
+                <span class="case-card__date">${api.escapeHtml(formatDate(item.created_at))}</span>
+              </div>
+
+              <h2 class="case-card__title">${api.escapeHtml(titleText)}</h2>
+              <p class="case-card__desc">${api.escapeHtml(item.description)}</p>
+
+              <div class="case-card__photo-wrap">
+                ${photoMarkup}
+              </div>
+
+              <div class="case-card__telemetry">
+                <span class="case-card__urgency">URGENCY LEVEL: ${api.escapeHtml(item.urgency)}/10</span>
+                <span class="status-badge ${statusClass}">
+                  ${statusLabel}
+                </span>
+              </div>
+
+              <div class="case-card__footer">
+                <div class="vote-box" aria-label="Report priority voting">
+                  <span class="vote-score ${netScore > 0 ? 'is-positive' : netScore < 0 ? 'is-negative' : ''}">
+                    ${api.escapeHtml(formatScore(netScore))}
+                  </span>
+                  <button
+                    type="button"
+                    class="vote-btn ${myVote === 1 ? 'is-upvoted' : ''}"
+                    data-vote="1"
+                    aria-label="Upvote report #${api.escapeHtml(item.id)}"
+                    aria-pressed="${myVote === 1 ? 'true' : 'false'}"
+                  >▲</button>
+                  <button
+                    type="button"
+                    class="vote-btn ${myVote === -1 ? 'is-downvoted' : ''}"
+                    data-vote="-1"
+                    aria-label="Downvote report #${api.escapeHtml(item.id)}"
+                    aria-pressed="${myVote === -1 ? 'true' : 'false'}"
+                  >▼</button>
+                </div>
+
+                <button type="button" class="delete-btn" data-delete-id="${api.escapeHtml(item.id)}">
+                  DELETE REPORT
+                </button>
+              </div>
+            `;
+
+            const voteButtons = Array.from(card.querySelectorAll('.vote-btn'));
+            voteButtons.forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const reportId = Number(item.id);
+                if (busyVoteIds.has(reportId)) return;
+                busyVoteIds.add(reportId);
+                clearError();
+
+                voteButtons.forEach((b) => (b.disabled = true));
+                try {
+                  const clickedVote = Number(btn.dataset.vote);
+                  const updated = await api.castVote({
+                    reportId,
+                    userId: user.id,
+                    currentVote: Number(item.my_vote) || 0,
+                    clickedVote,
+                  });
+                  if (updated) {
+                    const idx = reports.findIndex((r) => Number(r.id) === reportId);
+                    if (idx !== -1) reports[idx] = updated;
+                    renderReports();
+                  }
+                } catch (err) {
+                  showError(err.message || 'Unable to update vote.');
+                } finally {
+                  busyVoteIds.delete(reportId);
+                }
+              });
+            });
+
+            const deleteBtn = card.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', () => {
+              pendingDelete = item;
+              deleteMsg.textContent = `Deleting report #${item.id} is permanent and cannot be undone. Its report ID will never be reused.`;
+              deleteModal.hidden = false;
+            });
+
+            grid.appendChild(card);
+          });
+        };
+
+        const loadReports = async () => {
+          clearError();
+          try {
+            reports = await api.fetchMyReports();
+            renderReports();
+          } catch (err) {
+            countEl.textContent = 'ARCHIVE ERROR';
+            showError(err.message || 'Could not load your reports from Supabase.');
+          }
+        };
+
+        cancelDeleteBtn.addEventListener('click', () => {
+          pendingDelete = null;
+          deleteModal.hidden = true;
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+          if (!pendingDelete || confirmDeleteBtn.disabled) return;
+          confirmDeleteBtn.disabled = true;
+          confirmDeleteBtn.textContent = 'DELETING...';
+          clearError();
+
+          try {
+            await api.deleteReport({
+              reportId: pendingDelete.id,
+              userId: user.id,
+              photoPath: pendingDelete.photo_path,
+            });
+            reports = reports.filter((r) => Number(r.id) !== Number(pendingDelete.id));
+            pendingDelete = null;
+            deleteModal.hidden = true;
+            renderReports();
+          } catch (err) {
+            deleteModal.hidden = true;
+            showError(err.message || 'Unable to delete report.');
+          } finally {
+            confirmDeleteBtn.disabled = false;
+            confirmDeleteBtn.textContent = 'PERMANENTLY DELETE';
+          }
+        });
+
+        loadReports();
+      }
+    })();
+  </script>
+</body>
+</html>

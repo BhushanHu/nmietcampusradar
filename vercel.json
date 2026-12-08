@@ -1,0 +1,15 @@
+{
+  "buildCommand": "node scripts/build-config.js",
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

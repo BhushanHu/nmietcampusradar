@@ -1,0 +1,4 @@
+# Environment / local runtime config (never commit real credentials)
+.env
+.env.local
+config.js

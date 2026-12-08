@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // CR-03 STUDENT DOSSIER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/student/subpage.css">
+</head>
+<body>
+  <div class="board-bg" aria-hidden="true">
+    <div class="board-grid"></div>
+    <svg class="board-markings" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <line x1="0" y1="260" x2="1440" y2="260" stroke="#18221B" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="720" y1="0" x2="720" y2="900" stroke="#18221B" stroke-width="1" />
+      <path d="M40 70 H96 M40 70 V126" stroke="#28382D" stroke-width="1.2" />
+      <path d="M1400 830 H1344 M1400 830 V774" stroke="#28382D" stroke-width="1.2" />
+    </svg>
+    <div class="board-grain"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="sub-header">
+      <nav class="sub-nav" aria-label="Portal navigation">
+        <a href="/student" class="nav-pill">← SIGNAL ROOM</a>
+        <a href="/student/submit-report" class="nav-pill">CR-01 // SUBMIT</a>
+        <a href="/student/my-reports" class="nav-pill">CR-02 // MY REPORTS</a>
+        <a href="/student/profile" class="nav-pill nav-pill--active">CR-03 // DOSSIER</a>
+        <a href="/" class="nav-pill nav-pill--ghost">HOME</a>
+      </nav>
+      <span class="sub-status">CARTRIDGE // CR-03</span>
+    </header>
+
+    <main class="sub-main">
+      <div class="case-header">
+        <div>
+          <div class="sub-kicker">IDENTITY DIVISION // CAMPUS RADAR.</div>
+          <h1 class="sub-title">STUDENT DOSSIER.</h1>
+          <p class="sub-desc">Encrypted personnel file linked to your authenticated Campus Radar clearance.</p>
+        </div>
+        <span class="evidence-tag">FILE // CR-03</span>
+      </div>
+
+      <div id="auth-mount" hidden></div>
+
+      <div id="app-mount" hidden>
+        <div class="dossier-grid">
+          <section class="panel-card" aria-label="Student dossier form">
+            <form id="profile-form" class="field-grid">
+              <label class="field-label">
+                1. FULL NAME
+                <input
+                  class="field-input"
+                  type="text"
+                  name="full_name"
+                  placeholder="Enter your full name"
+                  required
+                  maxlength="80"
+                >
+              </label>
+
+              <label class="field-label">
+                2. BRANCH
+                <select class="field-select" name="branch" required>
+                  <option value="">Select your branch</option>
+                  <option value="Computer Engineering">Computer Engineering</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Electronics & Telecommunication">Electronics &amp; Telecommunication</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="AI & Data Science">AI &amp; Data Science</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <label class="field-label">
+                3. DIVISION
+                <input
+                  class="field-input"
+                  type="text"
+                  name="division"
+                  placeholder="e.g. A, B, or C"
+                  required
+                  maxlength="20"
+                >
+              </label>
+
+              <label class="field-label">
+                4. PASS OUT YEAR
+                <select class="field-select" name="pass_out_year" required>
+                  <option value="">Select expected graduation year</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
+              </label>
+
+              <div>
+                <button type="submit" class="action-btn" id="save-profile-btn">SAVE PROFILE</button>
+              </div>
+            </form>
+
+            <div id="profile-feedback" class="signal-feedback" hidden></div>
+          </section>
+
+          <aside class="dossier-sidebar" aria-label="Aura Points telemetry">
+            <div class="aura-panel">
+              <div class="aura-panel__kicker">AURA POINTS</div>
+              <div class="aura-panel__value" id="aura-points-wrap">
+                <span id="aura-points-value">0</span>
+                <span class="aura-panel__unit">AP</span>
+              </div>
+              <div class="aura-panel__impact">TOTAL COMMUNITY IMPACT.</div>
+              <div class="aura-panel__note">
+                Calculated automatically from net community votes across all your submitted reports.
+              </div>
+            </div>
+
+            <div class="sidebar-box">
+              <div class="sidebar-box__title">CLEARANCE METADATA</div>
+              <ul class="sidebar-list">
+                <li><strong>ROLE:</strong> <span id="dossier-role">STUDENT</span></li>
+                <li><strong>TERMINAL ID:</strong> <span id="dossier-email">—</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="sub-footer">CAMPUS RADAR / STUDENT DOSSIER // CR-03</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/student/supabase-client.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const api = window.CampusRadarAPI;
+      const authMount = document.getElementById('auth-mount');
+      const appMount = document.getElementById('app-mount');
+
+      api.requireAuth({
+        authContainer: authMount,
+        appContainer: appMount,
+        onAuthenticated: (user) => initProfilePage(user),
+      });
+
+      async function initProfilePage(user) {
+        const form = document.getElementById('profile-form');
+        const feedback = document.getElementById('profile-feedback');
+        const saveBtn = document.getElementById('save-profile-btn');
+        const auraEl = document.getElementById('aura-points-value');
+        const auraWrap = document.getElementById('aura-points-wrap');
+        const roleEl = document.getElementById('dossier-role');
+        const emailEl = document.getElementById('dossier-email');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentAura = 0;
+
+        emailEl.textContent = user.id ? user.id.slice(0, 8).toUpperCase() : '—';
+
+        const animateAuraValue = (targetVal) => {
+          const next = Number(targetVal) || 0;
+          if (reducedMotion || next === currentAura) {
+            currentAura = next;
+            auraEl.textContent = String(next);
+            return;
+          }
+
+          const start = currentAura;
+          const diff = next - start;
+          const duration = 360;
+          const startTime = performance.now();
+          auraWrap.classList.add('is-updating');
+
+          const step = (now) => {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            auraEl.textContent = String(Math.round(start + diff * eased));
+            if (t < 1) {
+              requestAnimationFrame(step);
+            } else {
+              currentAura = next;
+              auraEl.textContent = String(next);
+              auraWrap.classList.remove('is-updating');
+            }
+          };
+
+          requestAnimationFrame(step);
+        };
+
+        const showFeedback = (msg, isError = false) => {
+          feedback.textContent = msg;
+          feedback.classList.toggle('is-error', isError);
+          feedback.hidden = false;
+        };
+
+        try {
+          const profile = await api.fetchProfile(user.id);
+          form.elements.full_name.value = profile.full_name || '';
+          form.elements.branch.value = profile.branch || '';
+          form.elements.division.value = profile.division || '';
+          form.elements.pass_out_year.value = profile.pass_out_year ? String(profile.pass_out_year) : '';
+          currentAura = Number(profile.aura_points ?? 0);
+          auraEl.textContent = String(currentAura);
+          roleEl.textContent = String(profile.role || 'student').toUpperCase();
+        } catch (err) {
+          showFeedback(err.message || 'Failed to load student dossier.', true);
+        }
+
+        const unsubscribeAura = api.subscribeToAuraUpdates(user.id, (nextAura) => {
+          animateAuraValue(nextAura);
+        });
+
+        document.addEventListener('visibilitychange', async () => {
+          if (document.visibilityState === 'visible') {
+            try {
+              const latest = await api.fetchAuraPoints(user.id);
+              animateAuraValue(latest);
+            } catch {
+              // Ignore background visibility refresh error
+            }
+          }
+        });
+
+        window.addEventListener('beforeunload', () => {
+          if (typeof unsubscribeAura === 'function') unsubscribeAura();
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (saveBtn.disabled) return;
+
+          const fullName = form.elements.full_name.value.trim();
+          const branch = form.elements.branch.value.trim();
+          const division = form.elements.division.value.trim();
+          const passOutYear = form.elements.pass_out_year.value.trim();
+
+          if (!fullName || !branch || !division || !passOutYear) {
+            showFeedback('Please complete Full Name, Branch, Division, and Pass Out Year.', true);
+            return;
+          }
+
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'SAVING DOSSIER...';
+          feedback.hidden = true;
+
+          try {
+            const updated = await api.saveProfile(user.id, {
+              fullName,
+              branch,
+              division,
+              passOutYear,
+            });
+            animateAuraValue(updated.aura_points ?? 0);
+            showFeedback('STUDENT DOSSIER SAVED TO SUPABASE.', false);
+          } catch (err) {
+            showFeedback(err.message || 'Failed to save profile.', true);
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'SAVE PROFILE';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

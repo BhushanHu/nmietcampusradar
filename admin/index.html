@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // ADMIN COMMAND CENTER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Intelligence Room Background Layer -->
+  <div class="intel-bg" aria-hidden="true">
+    <div class="intel-grid"></div>
+    <svg class="intel-markings" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <line x1="0" y1="200" x2="1440" y2="200" stroke="#18221B" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="0" y1="720" x2="1440" y2="720" stroke="#18221B" stroke-width="1" stroke-dasharray="2 10" />
+      <line x1="360" y1="0" x2="360" y2="900" stroke="#18221B" stroke-width="1" />
+      <line x1="1080" y1="0" x2="1080" y2="900" stroke="#18221B" stroke-width="1" />
+      <path d="M40 64 H96 M40 64 V120" stroke="#28382D" stroke-width="1.2" />
+      <path d="M1400 836 H1344 M1400 836 V780" stroke="#28382D" stroke-width="1.2" />
+    </svg>
+    <div class="intel-scanlines"></div>
+    <div class="intel-grain"></div>
+  </div>
+
+  <!-- ======================================================================
+       COMMAND CENTER SHELL (DIRECT ENTRY — NO EMAIL/PASSWORD GATE)
+       ====================================================================== -->
+  <div id="admin-app-view" class="admin-shell">
+    <!-- Sticky Top Operational Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="admin-sidebar">
+          ☰ MENU
+        </button>
+        <div class="topbar-brand">
+          <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" stroke="#2A392F" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="10.5" stroke="#F4F4EF" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" stroke="#B9FF38" stroke-width="1.5" />
+            <circle cx="24" cy="12" r="2" fill="#B9FF38" />
+          </svg>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title">CAMPUS RADAR <span>// COMMAND CENTER</span></div>
+            <div class="topbar-sub">CAMPUS INTELLIGENCE AND INCIDENT MONITORING</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="op-status" role="status">
+          <span class="op-led" aria-hidden="true"></span>
+          <span>SYSTEM STATUS: OPERATIONAL</span>
+        </div>
+        <div class="op-clock" id="admin-utc-clock">--:--:-- UTC</div>
+        <div class="op-mode-pill is-readonly" id="admin-mode-indicator" role="status">READ-ONLY MODE — VIEWING ONLY</div>
+        <button type="button" class="cr-btn cr-btn--sm" id="admin-mode-toggle-btn">ACTIVATE ADMIN MODE</button>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="admin-refresh-btn">REFRESH</button>
+      </div>
+    </header>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Command Center Sections">
+      <div>
+        <div class="sidebar-label">INTELLIGENCE MODULES</div>
+        <nav class="nav-list" id="admin-nav">
+          <button type="button" class="nav-item is-active" data-section="command-center">
+            <span class="nav-item__left"><span class="nav-item__idx">01</span><span>COMMAND CENTER</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="analytics">
+            <span class="nav-item__left"><span class="nav-item__idx">02</span><span>ANALYTICS</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="reports">
+            <span class="nav-item__left"><span class="nav-item__idx">03</span><span>REPORT MANAGEMENT</span></span>
+            <span class="nav-item__badge" id="nav-badge-reports">0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="priority">
+            <span class="nav-item__left"><span class="nav-item__idx">04</span><span>PRIORITY QUEUE</span></span>
+            <span class="nav-item__badge nav-item__badge--alert" id="nav-badge-critical">0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="recurring">
+            <span class="nav-item__left"><span class="nav-item__idx">05</span><span>RECURRING ISSUES</span></span>
+            <span class="nav-item__badge" id="nav-badge-clusters">0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="hotspots">
+            <span class="nav-item__left"><span class="nav-item__idx">06</span><span>CAMPUS HOTSPOTS</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="students">
+            <span class="nav-item__left"><span class="nav-item__idx">07</span><span>STUDENT CONTRIBUTIONS</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="resolution">
+            <span class="nav-item__left"><span class="nav-item__idx">08</span><span>RESOLUTION TRACKING</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="activity">
+            <span class="nav-item__left"><span class="nav-item__idx">09</span><span>ACTIVITY LOG</span></span>
+          </button>
+          <button type="button" class="nav-item" data-section="settings">
+            <span class="nav-item__left"><span class="nav-item__idx">10</span><span>SETTINGS</span></span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="/" class="cr-btn cr-btn--secondary cr-btn--sm" style="width:100%;">← PUBLIC LANDING</a>
+        <div class="panel-sub" style="text-align:center;">OVERWATCH PROTOCOL // RLS ENFORCED</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <div id="demo-mode-banner" class="cr-feedback" style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; border-color:var(--border-lime); background:rgba(185,255,56,0.06); color:var(--ink-primary);" hidden>
+        <span id="demo-mode-text" style="font-size:0.76rem;">
+          <strong style="color:var(--accent-lime);">PUBLIC READ-ONLY DEMO MODE</strong> // LIVE SUPABASE TELEMETRY (ADMIN MUTATIONS LOCKED BY RLS)
+        </span>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="demo-toggle-sample-btn">LOAD SAMPLE DATASET</button>
+      </div>
+      <div id="global-feedback" class="cr-feedback is-error" hidden></div>
+
+      <!-- 01. COMMAND CENTER -->
+      <section id="view-command-center" class="section-view">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // LIVE TELEMETRY OVERVIEW</div>
+            <h1 class="section-title">COMMAND CENTER</h1>
+            <p class="section-desc">Real-time operational summary across all campus incident signals.</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="cc-export-csv">EXPORT CSV</button>
+            <button type="button" class="cr-btn cr-btn--sm" data-jump="reports">OPEN INCIDENT DATABASE →</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-code">KPI // 01</span>
+            <span class="kpi-label">TOTAL REPORTS</span>
+            <span class="kpi-value" id="kpi-total">0</span>
+            <span class="kpi-meta">ACTIVE DATABASE RECORDS</span>
+          </article>
+          <article class="kpi-card kpi-card--red">
+            <span class="kpi-code">KPI // 02</span>
+            <span class="kpi-label">UNRESOLVED REPORTS</span>
+            <span class="kpi-value" id="kpi-unresolved">0</span>
+            <span class="kpi-meta">REQUIRING INTERVENTION</span>
+          </article>
+          <article class="kpi-card kpi-card--green">
+            <span class="kpi-code">KPI // 03</span>
+            <span class="kpi-label">RESOLVED REPORTS</span>
+            <span class="kpi-value" id="kpi-resolved">0</span>
+            <span class="kpi-meta">CONFIRMED CLOSED</span>
+          </article>
+          <article class="kpi-card kpi-card--amber">
+            <span class="kpi-code">KPI // 04</span>
+            <span class="kpi-label">UNDER REVIEW</span>
+            <span class="kpi-value" id="kpi-review">0</span>
+            <span class="kpi-meta">ACTIVE INVESTIGATION</span>
+          </article>
+          <article class="kpi-card kpi-card--red">
+            <span class="kpi-code">KPI // 05</span>
+            <span class="kpi-label">CRITICAL ISSUES</span>
+            <span class="kpi-value" id="kpi-critical">0</span>
+            <span class="kpi-meta">URGENCY 8–10 UNRESOLVED</span>
+          </article>
+          <article class="kpi-card kpi-card--lime">
+            <span class="kpi-code">KPI // 06</span>
+            <span class="kpi-label">RECURRING CLUSTERS</span>
+            <span class="kpi-value" id="kpi-recurring">0</span>
+            <span class="kpi-meta">DETECTED PATTERN GROUPS</span>
+          </article>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">CRITICAL INCIDENT WATCHLIST</h2>
+              <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" data-jump="priority">FULL QUEUE →</button>
+            </div>
+            <div id="cc-watchlist"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">RECENT INCOMING SIGNALS</h2>
+              <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" data-jump="reports">ALL REPORTS →</button>
+            </div>
+            <div id="cc-recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. ANALYTICS -->
+      <section id="view-analytics" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // INTELLIGENCE VISUALIZATION</div>
+            <h1 class="section-title">ANALYTICS</h1>
+            <p class="section-desc">Interactive telemetry computed directly from live Supabase incident records.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <select class="cr-select" id="ana-range" aria-label="Timeframe filter">
+            <option value="7">LAST 7 DAYS</option>
+            <option value="30">LAST 30 DAYS</option>
+            <option value="90">LAST 90 DAYS</option>
+            <option value="ALL" selected>ALL TIME</option>
+          </select>
+          <select class="cr-select" id="ana-category" aria-label="Category filter">
+            <option value="ALL">ALL CATEGORIES</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Classroom">Classroom</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Water">Water</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Connectivity">Connectivity</option>
+          </select>
+          <select class="cr-select" id="ana-wing" aria-label="Wing filter">
+            <option value="ALL">ALL WINGS</option>
+            <option value="A">Wing A</option>
+            <option value="B">Wing B</option>
+            <option value="C">Wing C</option>
+          </select>
+          <select class="cr-select" id="ana-status" aria-label="Status filter">
+            <option value="ALL">ALL STATUSES</option>
+            <option value="UNRESOLVED">UNRESOLVED</option>
+            <option value="UNDER_REVIEW">UNDER REVIEW</option>
+            <option value="RESOLVED">RESOLVED</option>
+          </select>
+          <select class="cr-select" id="ana-granularity" aria-label="Trend granularity">
+            <option value="daily">DAILY TRENDS</option>
+            <option value="weekly">WEEKLY TRENDS</option>
+          </select>
+        </div>
+
+        <div class="charts-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">A // ISSUES BY CATEGORY</h2>
+              <span class="panel-sub">CLICK BAR TO FILTER REPORTS</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-category"></canvas></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">B // RESOLUTION DISTRIBUTION</h2>
+              <span class="panel-sub">COUNTS &amp; PERCENTAGES</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-resolution"></canvas></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">C // REPORT SUBMISSION TRENDS</h2>
+              <span class="panel-sub">INCOMING SIGNAL VOLUME</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-trends"></canvas></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">D // WING-WISE DISTRIBUTION</h2>
+              <span class="panel-sub">WING A · B · C</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-wing"></canvas></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">F // URGENCY DISTRIBUTION</h2>
+              <span class="panel-sub">LOW · MODERATE · HIGH · CRITICAL</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-urgency"></canvas></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">G // RESOLUTION PERFORMANCE OVER TIME</h2>
+              <span class="panel-sub" id="ana-res-summary">AVG RESOLUTION: --</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-resolution-trend"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.1rem;">
+          <div class="panel-head">
+            <h2 class="panel-title">E // LOCATION-WISE HOTSPOT RANKING</h2>
+            <span class="panel-sub">SORTED BY REPORT VOLUME</span>
+          </div>
+          <div class="table-wrap">
+            <table class="cr-table">
+              <thead>
+                <tr>
+                  <th>RANK</th>
+                  <th>LOCATION</th>
+                  <th>TOTAL</th>
+                  <th>UNRESOLVED</th>
+                  <th>AVG URGENCY</th>
+                  <th>RECURRING CLUSTERS</th>
+                </tr>
+              </thead>
+              <tbody id="ana-hotspot-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. REPORT MANAGEMENT -->
+      <section id="view-reports" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 // CENTRAL INCIDENT DATABASE</div>
+            <h1 class="section-title">REPORT MANAGEMENT</h1>
+            <p class="section-desc">Inspect, verify, investigate, resolve, annotate, and moderate submitted campus reports.</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="rep-export-csv">EXPORT FILTERED CSV</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input class="cr-input cr-input--search" id="rep-search" type="search" placeholder="Search ID (#1001), category, wing, location, keywords...">
+          <select class="cr-select" id="rep-filter-status" aria-label="Filter by status">
+            <option value="ALL">ALL ACTIVE</option>
+            <option value="UNRESOLVED">UNRESOLVED</option>
+            <option value="UNDER_REVIEW">UNDER REVIEW</option>
+            <option value="RESOLVED">RESOLVED</option>
+            <option value="CRITICAL">CRITICAL (9–10)</option>
+            <option value="HIGH">HIGH (7–8)</option>
+            <option value="LOW">LOW (1–3)</option>
+            <option value="MODERATED">MODERATED / ARCHIVED</option>
+          </select>
+          <select class="cr-select" id="rep-filter-category" aria-label="Filter by category">
+            <option value="ALL">ALL CATEGORIES</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Classroom">Classroom</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Water">Water</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Connectivity">Connectivity</option>
+          </select>
+          <select class="cr-select" id="rep-filter-wing" aria-label="Filter by wing">
+            <option value="ALL">ALL WINGS</option>
+            <option value="A">Wing A</option>
+            <option value="B">Wing B</option>
+            <option value="C">Wing C</option>
+          </select>
+          <select class="cr-select" id="rep-sort" aria-label="Sort reports">
+            <option value="newest">NEWEST FIRST</option>
+            <option value="oldest">OLDEST FIRST</option>
+            <option value="urgency">HIGHEST URGENCY</option>
+            <option value="upvotes">MOST UPVOTED</option>
+            <option value="downvotes">MOST DOWNVOTED</option>
+            <option value="longest_unresolved">LONGEST UNRESOLVED</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cr-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>ISSUE / LOCATION</th>
+                <th>URGENCY</th>
+                <th>VOTES (▲/▼/NET)</th>
+                <th>VERIFY</th>
+                <th>STATUS</th>
+                <th>SUBMITTED</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="rep-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <span id="rep-page-info">0 RECORDS</span>
+          <div class="pagination-controls">
+            <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="rep-prev-page">← PREV</button>
+            <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="rep-next-page">NEXT →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. PRIORITY QUEUE -->
+      <section id="view-priority" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 // CRITICAL INCIDENT QUEUE</div>
+            <h1 class="section-title">PRIORITY QUEUE</h1>
+            <p class="section-desc">Advisory ranking combining urgency, unresolved age, community votes, and recurring cluster membership.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <select class="cr-select" id="pri-tier-filter">
+            <option value="ALL">ALL TIERS</option>
+            <option value="CRITICAL">CRITICAL (9–10)</option>
+            <option value="HIGH">HIGH (7–8)</option>
+            <option value="MODERATE">MODERATE (4–6)</option>
+            <option value="LOW">LOW (1–3)</option>
+          </select>
+          <select class="cr-select" id="pri-sort">
+            <option value="score">PRIORITY SCORE</option>
+            <option value="newest">SUBMISSION DATE (NEWEST)</option>
+            <option value="age">OLDEST UNRESOLVED</option>
+            <option value="votes">HIGHEST NET VOTES</option>
+          </select>
+        </div>
+
+        <div id="pri-list" class="cards-grid"></div>
+      </section>
+
+      <!-- 05. RECURRING ISSUES -->
+      <section id="view-recurring" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">05 // PATTERN &amp; CLUSTER DETECTION</div>
+            <h1 class="section-title">RECURRING ISSUES</h1>
+            <p class="section-desc">Potential recurring issue clusters matched by category, wing, location, and description similarity. Original reports remain intact.</p>
+          </div>
+        </div>
+
+        <div id="rec-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- 06. CAMPUS HOTSPOTS -->
+      <section id="view-hotspots" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">06 // INFRASTRUCTURE CONCENTRATION</div>
+            <h1 class="section-title">CAMPUS HOTSPOTS</h1>
+            <p class="section-desc">Locations ranked by actual report density, unresolved backlog, urgency, and recurring clusters.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="hotspot-kpis"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">RANKED CAMPUS LOCATIONS</h2>
+            <span class="panel-sub">ACTUAL REPORT DATA</span>
+          </div>
+          <div class="table-wrap">
+            <table class="cr-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>WING</th>
+                  <th>LOCATION / FLOOR</th>
+                  <th>TOP ISSUE</th>
+                  <th>TOTAL</th>
+                  <th>UNRESOLVED</th>
+                  <th>AVG URGENCY</th>
+                  <th>RECURRING</th>
+                </tr>
+              </thead>
+              <tbody id="hotspot-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. STUDENT CONTRIBUTIONS -->
+      <section id="view-students" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">07 // COMMUNITY TELEMETRY</div>
+            <h1 class="section-title">STUDENT CONTRIBUTIONS</h1>
+            <p class="section-desc">Aggregate contributor metrics. Aura Points are computed strictly as Total Upvotes minus Total Downvotes.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="student-kpis"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">CONTRIBUTOR LEDGER</h2>
+            <span class="panel-sub">READ-ONLY AURA CALCULATION</span>
+          </div>
+          <div class="table-wrap">
+            <table class="cr-table">
+              <thead>
+                <tr>
+                  <th>CONTRIBUTOR</th>
+                  <th>BRANCH / DIV</th>
+                  <th>SUBMITTED</th>
+                  <th>VERIFIED</th>
+                  <th>RESOLVED</th>
+                  <th>AURA POINTS</th>
+                </tr>
+              </thead>
+              <tbody id="student-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. RESOLUTION TRACKING -->
+      <section id="view-resolution" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">08 // ACCOUNTABILITY &amp; SLA</div>
+            <h1 class="section-title">RESOLUTION TRACKING</h1>
+            <p class="section-desc">Turnaround performance, unresolved aging, and historical resolution accountability.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="resolution-kpis"></div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">LONGEST UNRESOLVED INCIDENTS</h2>
+              <span class="panel-sub">REQUIRES ESCALATION</span>
+            </div>
+            <div id="resolution-longest"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">RECENTLY RESOLVED ARCHIVE</h2>
+              <span class="panel-sub">TIMESTAMPED ACCOUNTABILITY</span>
+            </div>
+            <div id="resolution-recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. ACTIVITY LOG -->
+      <section id="view-activity" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">09 // AUDIT TRAIL</div>
+            <h1 class="section-title">ADMIN ACTIVITY LOG</h1>
+            <p class="section-desc">Immutable administrative audit trail protected by Supabase RLS.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cr-table">
+            <thead>
+              <tr>
+                <th>TIMESTAMP</th>
+                <th>ADMIN</th>
+                <th>ACTION</th>
+                <th>TARGET</th>
+                <th>DETAILS</th>
+              </tr>
+            </thead>
+            <tbody id="activity-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10. SETTINGS -->
+      <section id="view-settings" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">10 // SYSTEM PARAMETERS</div>
+            <h1 class="section-title">SETTINGS</h1>
+            <p class="section-desc">Configure Command Center thresholds and clustering behavior in Supabase.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="max-width:620px;">
+          <div id="settings-feedback" class="cr-feedback" hidden></div>
+          <form id="settings-form">
+            <div class="field-group">
+              <label class="field-label" for="set-auto-cluster">RECURRING ISSUE AUTO-DETECTION</label>
+              <select class="cr-select" id="set-auto-cluster">
+                <option value="true">ENABLED — SUGGEST POTENTIAL CLUSTERS</option>
+                <option value="false">DISABLED — MANUAL CLUSTERING ONLY</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="set-critical-threshold">CRITICAL URGENCY THRESHOLD (5–10)</label>
+              <input class="cr-input" id="set-critical-threshold" type="number" min="5" max="10" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="set-sla-hours">TARGET RESOLUTION SLA (HOURS)</label>
+              <input class="cr-input" id="set-sla-hours" type="number" min="1" max="720" required>
+            </div>
+            <button type="submit" class="cr-btn" id="settings-save-btn">SAVE PARAMETERS</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       REPORT DOSSIER MODAL (DETAILED VIEW + CONTROLS + INTERNAL NOTES)
+       ====================================================================== -->
+  <div class="cr-modal-backdrop" id="report-modal" hidden>
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+      <div class="cr-modal__header">
+        <div>
+          <div class="cr-modal__kicker" id="rm-kicker">INCIDENT DOSSIER // #0000</div>
+          <h2 class="cr-modal__title" id="rm-title">REPORT DETAILS</h2>
+        </div>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="rm-close">CLOSE ✕</button>
+      </div>
+
+      <div id="rm-feedback" class="cr-feedback is-error" hidden></div>
+
+      <div class="dossier-grid">
+        <div>
+          <div id="rm-photo-wrap" style="margin-bottom:1rem;"></div>
+          <div class="panel" style="margin-bottom:1rem;">
+            <div class="panel-head">
+              <span class="panel-title">INCIDENT DESCRIPTION</span>
+              <span class="panel-sub" id="rm-date">--</span>
+            </div>
+            <p id="rm-desc" style="margin:0; line-height:1.55; font-size:0.9rem;"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">INTERNAL ADMIN NOTES</span>
+              <span class="panel-sub">ADMIN-ONLY // HIDDEN FROM STUDENTS</span>
+            </div>
+            <div class="note-list" id="rm-notes-list"></div>
+            <form id="rm-note-form" style="display:flex; gap:0.5rem;">
+              <input class="cr-input" id="rm-note-input" type="text" placeholder="Add internal investigation note..." required>
+              <button type="submit" class="cr-btn cr-btn--sm" id="rm-note-btn">ADD NOTE</button>
+            </form>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.9rem;">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">TELEMETRY &amp; STATUS</span>
+            </div>
+            <div id="rm-meta" style="display:grid; gap:0.5rem; font-family:var(--font-mono); font-size:0.75rem;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">ADMINISTRATIVE CONTROLS</span>
+            </div>
+            <div id="rm-controls" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ACTION CONFIRMATION MODAL (RESOLVE / REOPEN / MODERATE)
+       ====================================================================== -->
+  <div class="cr-modal-backdrop" id="action-modal" hidden>
+    <div class="cr-modal cr-modal--sm" role="dialog" aria-modal="true" aria-labelledby="am-title">
+      <div class="cr-modal__header">
+        <div>
+          <div class="cr-modal__kicker" id="am-kicker">CONFIRM ACTION</div>
+          <h2 class="cr-modal__title" id="am-title">CONFIRM</h2>
+        </div>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="am-cancel">✕</button>
+      </div>
+      <p id="am-desc" style="font-size:0.88rem; color:var(--ink-secondary); margin:0 0 1rem;"></p>
+      <div class="field-group">
+        <label class="field-label" id="am-note-label" for="am-note-input">NOTE / EXPLANATION</label>
+        <textarea class="cr-textarea" id="am-note-input" placeholder="Enter note..."></textarea>
+      </div>
+      <div id="am-error" class="cr-feedback is-error" hidden></div>
+      <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="am-cancel-btn">CANCEL</button>
+        <button type="button" class="cr-btn cr-btn--sm" id="am-confirm-btn">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CLUSTER INSPECTION MODAL
+       ====================================================================== -->
+  <div class="cr-modal-backdrop" id="cluster-modal" hidden>
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+      <div class="cr-modal__header">
+        <div>
+          <div class="cr-modal__kicker" id="cm-kicker">RECURRING ISSUE CLUSTER</div>
+          <h2 class="cr-modal__title" id="cm-title">CLUSTER DETAILS</h2>
+        </div>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="cm-close">CLOSE ✕</button>
+      </div>
+      <div id="cm-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ADMIN CLEARANCE MODAL (AUTHENTICATE FULL ADMIN MODE OR DEMO SESSION)
+       ====================================================================== -->
+  <div class="cr-modal-backdrop" id="admin-auth-modal" hidden>
+    <div class="cr-modal cr-modal--sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="cr-modal__header">
+        <div>
+          <div class="cr-modal__kicker">OVERWATCH PROTOCOL // CLEARANCE REQUIRED</div>
+          <h2 class="cr-modal__title" id="auth-modal-title">ACTIVATE ADMIN CONTROL MODE</h2>
+        </div>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="auth-modal-close">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--ink-secondary); margin:0 0 1rem; line-height:1.5;">
+        Sign in with your authorized Supabase Administrator account to unlock live database mutations enforced by Row Level Security.
+      </p>
+      <form id="admin-login-form">
+        <div class="field-group">
+          <label class="field-label" for="auth-email">ADMINISTRATOR EMAIL</label>
+          <input class="cr-input" id="auth-email" type="email" autocomplete="email" placeholder="admin@campus.edu" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="auth-password">PASSWORD</label>
+          <input class="cr-input" id="auth-password" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
+        </div>
+        <div id="auth-modal-error" class="cr-feedback is-error" hidden></div>
+        <button type="submit" class="cr-btn" id="auth-submit-btn" style="width:100%;">AUTHENTICATE &amp; ACTIVATE</button>
+      </form>
+      <div style="margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--border-grid);">
+        <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-secondary); margin-bottom:0.55rem;">
+          HACKATHON JUDGING // SANDBOXED DEMO ADMIN SESSION
+        </div>
+        <button type="button" class="cr-btn cr-btn--secondary cr-btn--sm" id="auth-demo-admin-btn" style="width:100%;">
+          ENTER DEMO ADMIN SESSION (SAMPLE DATASET)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="/config.js"></script>
+  <script src="/admin/admin-api.js"></script>
+  <script src="/admin/admin-analytics.js"></script>
+  <script src="/admin/admin-app.js"></script>
+</body>
+</html>

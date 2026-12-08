@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D0C">
+  <title>CAMPUS RADAR // CR-01 INCIDENT REPORTING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/student/subpage.css">
+</head>
+<body>
+  <div class="board-bg" aria-hidden="true">
+    <div class="board-grid"></div>
+    <svg class="board-markings" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <line x1="0" y1="180" x2="1440" y2="180" stroke="#18221B" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="720" y1="0" x2="720" y2="900" stroke="#18221B" stroke-width="1" />
+      <path d="M40 70 H96 M40 70 V126" stroke="#28382D" stroke-width="1.2" />
+      <path d="M1400 830 H1344 M1400 830 V774" stroke="#28382D" stroke-width="1.2" />
+    </svg>
+    <div class="board-grain"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="sub-header">
+      <nav class="sub-nav" aria-label="Portal navigation">
+        <a href="/student" class="nav-pill">← SIGNAL ROOM</a>
+        <a href="/student/submit-report" class="nav-pill nav-pill--active">CR-01 // SUBMIT</a>
+        <a href="/student/my-reports" class="nav-pill">CR-02 // MY REPORTS</a>
+        <a href="/student/profile" class="nav-pill">CR-03 // DOSSIER</a>
+        <a href="/" class="nav-pill nav-pill--ghost">HOME</a>
+      </nav>
+      <span class="sub-status">CARTRIDGE // CR-01</span>
+    </header>
+
+    <main class="sub-main">
+      <div class="case-header">
+        <div>
+          <div class="sub-kicker">CAMPUS RADAR / INCIDENT REPORTING</div>
+          <h1 class="sub-title">SUBMIT A REPORT</h1>
+          <p class="sub-desc">EVERY PROBLEM LEAVES A SIGNAL.</p>
+        </div>
+        <span class="evidence-tag">NEW CASE // REPORT ENTRY</span>
+      </div>
+
+      <div id="auth-mount" hidden></div>
+
+      <div id="app-mount" hidden>
+        <div class="report-layout">
+          <section class="panel-card" aria-label="Incident report submission form">
+            <form id="report-form" class="field-grid" novalidate>
+              <!-- 1. ISSUE CATEGORY -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span>1. ISSUE CATEGORY</span>
+                  <span class="field-hint">SELECT ONE</span>
+                </div>
+                <div class="category-grid" id="category-group" role="radiogroup" aria-label="Issue Category">
+                  <button type="button" class="choice-btn" data-category="Electrical" aria-checked="false" role="radio">Electrical</button>
+                  <button type="button" class="choice-btn" data-category="Classroom" aria-checked="false" role="radio">Classroom</button>
+                  <button type="button" class="choice-btn" data-category="Sanitation" aria-checked="false" role="radio">Sanitation</button>
+                  <button type="button" class="choice-btn" data-category="Water" aria-checked="false" role="radio">Water</button>
+                  <button type="button" class="choice-btn" data-category="Accessibility" aria-checked="false" role="radio">Accessibility</button>
+                  <button type="button" class="choice-btn" data-category="Infrastructure" aria-checked="false" role="radio">Infrastructure</button>
+                  <button type="button" class="choice-btn" data-category="Connectivity" aria-checked="false" role="radio">Connectivity</button>
+                </div>
+              </div>
+
+              <!-- 2. WING -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span>2. WING</span>
+                  <span class="field-hint">SELECT ONE</span>
+                </div>
+                <div class="wing-grid" id="wing-group" role="radiogroup" aria-label="Wing">
+                  <button type="button" class="choice-btn wing-btn" data-wing="A" aria-checked="false" role="radio">A</button>
+                  <button type="button" class="choice-btn wing-btn" data-wing="B" aria-checked="false" role="radio">B</button>
+                  <button type="button" class="choice-btn wing-btn" data-wing="C" aria-checked="false" role="radio">C</button>
+                </div>
+              </div>
+
+              <!-- 3. LOCATION -->
+              <label class="field-label">
+                3. LOCATION
+                <input
+                  class="field-input"
+                  type="text"
+                  id="location-input"
+                  name="location"
+                  placeholder="Floor and classroom"
+                  required
+                  maxlength="120"
+                >
+              </label>
+
+              <!-- 4. DESCRIPTION -->
+              <label class="field-label">
+                4. DESCRIPTION
+                <textarea
+                  class="field-textarea"
+                  id="description-input"
+                  name="description"
+                  rows="4"
+                  placeholder="Describe the issue clearly..."
+                  required
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              <!-- 5. URGENCY (Locks after first selection per report) -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span>5. URGENCY</span>
+                  <span class="field-hint" id="urgency-lock-status">SELECT ONCE (LOCKS ON CLICK)</span>
+                </div>
+                <div class="urgency-scale" id="urgency-group" data-locked="false" role="radiogroup" aria-label="Urgency scale from 1 to 10">
+                  <button type="button" class="urgency-btn" data-urgency="1" role="radio" aria-checked="false">1</button>
+                  <button type="button" class="urgency-btn" data-urgency="2" role="radio" aria-checked="false">2</button>
+                  <button type="button" class="urgency-btn" data-urgency="3" role="radio" aria-checked="false">3</button>
+                  <button type="button" class="urgency-btn" data-urgency="4" role="radio" aria-checked="false">4</button>
+                  <button type="button" class="urgency-btn" data-urgency="5" role="radio" aria-checked="false">5</button>
+                  <button type="button" class="urgency-btn" data-urgency="6" role="radio" aria-checked="false">6</button>
+                  <button type="button" class="urgency-btn" data-urgency="7" role="radio" aria-checked="false">7</button>
+                  <button type="button" class="urgency-btn" data-urgency="8" role="radio" aria-checked="false">8</button>
+                  <button type="button" class="urgency-btn" data-urgency="9" role="radio" aria-checked="false">9</button>
+                  <button type="button" class="urgency-btn" data-urgency="10" role="radio" aria-checked="false">10</button>
+                </div>
+                <div class="urgency-legend">
+                  <span>1 = LOW</span>
+                  <span>10 = CRITICAL</span>
+                </div>
+              </div>
+
+              <!-- 6. PHOTO ATTACHMENT (Directly below Urgency) -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span>6. PHOTO ATTACHMENT</span>
+                  <span class="field-hint">JPG / PNG / WEBP · MAX 5 MB</span>
+                </div>
+
+                <input
+                  type="file"
+                  id="photo-input"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                >
+
+                <label for="photo-input" class="photo-dropzone" id="photo-dropzone">
+                  <svg class="photo-dropzone__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+                    <path d="M4 7H7L9 4H15L17 7H20C21.1 7 22 7.9 22 9V19C22 20.1 21.1 21 20 21H4C2.9 21 2 20.1 2 19V9C2 7.9 2.9 7 4 7Z" stroke="currentColor" stroke-width="1.6" />
+                    <circle cx="12" cy="14" r="3.5" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                  <span class="photo-dropzone__title">ATTACH EVIDENCE PHOTOGRAPH</span>
+                  <span class="photo-dropzone__sub">Click to select an image from your device</span>
+                </label>
+
+                <div class="photo-preview-card" id="photo-preview-card" hidden>
+                  <img id="photo-preview-img" alt="Selected evidence preview">
+                  <div class="photo-preview-bar">
+                    <span id="photo-preview-meta"></span>
+                    <button type="button" class="danger-link-btn" id="photo-remove-btn">REMOVE PHOTO</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="form-validation-msg" class="signal-feedback is-error" hidden></div>
+
+              <!-- 7. SUBMIT BUTTON -->
+              <div>
+                <button type="submit" class="action-btn" id="submit-btn">SUBMIT INCIDENT ↗</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="dossier-sidebar" aria-label="Filing protocol">
+            <div class="sidebar-box">
+              <div class="sidebar-box__title">FILING PROTOCOL // CR-01</div>
+              <ul class="sidebar-list">
+                <li>Select one issue category and one campus wing.</li>
+                <li>Urgency locks permanently after your first selection for this case.</li>
+                <li>Attached photos are uploaded and verified in Supabase Storage before case registration.</li>
+                <li>Each confirmed transmission receives a sequential ID starting from #1001.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="sub-footer">CAMPUS RADAR / INCIDENT REPORTING // CR-01</footer>
+  </div>
+
+  <!-- Confirmation / Error Modal -->
+  <div class="cr-modal-backdrop" id="result-modal" hidden>
+    <div class="cr-modal" id="result-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="cr-modal__kicker" id="modal-kicker">TRANSMISSION STATUS</div>
+      <h2 class="cr-modal__title" id="modal-title">SIGNAL TRANSMITTED.</h2>
+      <p class="cr-modal__msg" id="modal-msg">Your report has been successfully registered.</p>
+      <div class="cr-modal__id" id="modal-report-id" hidden>REPORT ID: #1001</div>
+      <div class="cr-modal__actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/student/supabase-client.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const api = window.CampusRadarAPI;
+      const authMount = document.getElementById('auth-mount');
+      const appMount = document.getElementById('app-mount');
+
+      api.requireAuth({
+        authContainer: authMount,
+        appContainer: appMount,
+        onAuthenticated: (user) => initSubmitPage(user),
+      });
+
+      function initSubmitPage(user) {
+        const form = document.getElementById('report-form');
+        const categoryBtns = Array.from(document.querySelectorAll('#category-group .choice-btn'));
+        const wingBtns = Array.from(document.querySelectorAll('#wing-group .choice-btn'));
+        const urgencyGroup = document.getElementById('urgency-group');
+        const urgencyBtns = Array.from(document.querySelectorAll('#urgency-group .urgency-btn'));
+        const urgencyLockStatus = document.getElementById('urgency-lock-status');
+        const locationInput = document.getElementById('location-input');
+        const descriptionInput = document.getElementById('description-input');
+
+        const photoInput = document.getElementById('photo-input');
+        const photoDropzone = document.getElementById('photo-dropzone');
+        const photoPreviewCard = document.getElementById('photo-preview-card');
+        const photoPreviewImg = document.getElementById('photo-preview-img');
+        const photoPreviewMeta = document.getElementById('photo-preview-meta');
+        const photoRemoveBtn = document.getElementById('photo-remove-btn');
+
+        const validationMsg = document.getElementById('form-validation-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        const modal = document.getElementById('result-modal');
+        const modalCard = document.getElementById('result-modal-card');
+        const modalKicker = document.getElementById('modal-kicker');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMsg = document.getElementById('modal-msg');
+        const modalReportId = document.getElementById('modal-report-id');
+        const modalActions = document.getElementById('modal-actions');
+
+        let selectedCategory = '';
+        let selectedWing = '';
+        let selectedUrgency = null;
+        let urgencyLocked = false;
+        let selectedPhoto = null;
+        let previewObjectUrl = null;
+        let isSubmitting = false;
+
+        const showValidationError = (msg) => {
+          validationMsg.textContent = msg;
+          validationMsg.hidden = false;
+        };
+
+        const clearValidationError = () => {
+          validationMsg.hidden = true;
+          validationMsg.textContent = '';
+        };
+
+        categoryBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCategory = btn.dataset.category || '';
+            categoryBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-selected', active);
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+            clearValidationError();
+          });
+        });
+
+        wingBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedWing = btn.dataset.wing || '';
+            wingBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-selected', active);
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+            clearValidationError();
+          });
+        });
+
+        urgencyBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (urgencyLocked) return;
+            const val = Number(btn.dataset.urgency);
+            if (!val) return;
+            selectedUrgency = val;
+            urgencyLocked = true;
+            urgencyGroup.setAttribute('data-locked', 'true');
+            urgencyLockStatus.textContent = `LOCKED AT ${val}/10`;
+
+            urgencyBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-selected', active);
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+              if (!active) b.disabled = true;
+            });
+            clearValidationError();
+          });
+        });
+
+        const clearPhoto = () => {
+          selectedPhoto = null;
+          photoInput.value = '';
+          if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
+          }
+          photoPreviewImg.removeAttribute('src');
+          photoPreviewCard.hidden = true;
+          photoDropzone.hidden = false;
+        };
+
+        photoInput.addEventListener('change', () => {
+          clearValidationError();
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) return;
+
+          const check = api.validateImageFile(file);
+          if (!check.valid) {
+            clearPhoto();
+            showValidationError(check.error);
+            return;
+          }
+
+          if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+          selectedPhoto = file;
+          previewObjectUrl = URL.createObjectURL(file);
+          photoPreviewImg.src = previewObjectUrl;
+          photoPreviewMeta.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+          photoDropzone.hidden = true;
+          photoPreviewCard.hidden = false;
+        });
+
+        photoRemoveBtn.addEventListener('click', () => {
+          clearPhoto();
+          clearValidationError();
+        });
+
+        const resetWholeForm = () => {
+          form.reset();
+          selectedCategory = '';
+          selectedWing = '';
+          selectedUrgency = null;
+          urgencyLocked = false;
+          urgencyGroup.setAttribute('data-locked', 'false');
+          urgencyLockStatus.textContent = 'SELECT ONCE (LOCKS ON CLICK)';
+          categoryBtns.forEach((b) => {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-checked', 'false');
+          });
+          wingBtns.forEach((b) => {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-checked', 'false');
+          });
+          urgencyBtns.forEach((b) => {
+            b.disabled = false;
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-checked', 'false');
+          });
+          clearPhoto();
+          clearValidationError();
+        };
+
+        const openSuccessModal = (reportId) => {
+          modalCard.classList.remove('cr-modal--error');
+          modalKicker.textContent = 'DATABASE CONFIRMED // CR-01';
+          modalTitle.textContent = 'SIGNAL TRANSMITTED.';
+          modalMsg.textContent = 'Your report has been successfully registered.';
+          modalReportId.textContent = `REPORT ID: #${reportId}`;
+          modalReportId.hidden = false;
+          modalActions.innerHTML = `
+            <a href="/student/my-reports" class="action-btn">VIEW SUBMITTED REPORT ↗</a>
+            <button type="button" class="action-btn action-btn--secondary" id="modal-new-btn">NEW REPORT</button>
+          `;
+          modalActions.querySelector('#modal-new-btn').addEventListener('click', () => {
+            modal.hidden = true;
+          });
+          modal.hidden = false;
+        };
+
+        const openFailureModal = (reason) => {
+          modalCard.classList.add('cr-modal--error');
+          modalKicker.textContent = 'ERROR // UPLINK INTERRUPTED';
+          modalTitle.textContent = 'TRANSMISSION FAILED.';
+          modalMsg.textContent = reason
+            ? `Your report could not be submitted. Please try again. (${reason})`
+            : 'Your report could not be submitted. Please try again.';
+          modalReportId.hidden = true;
+          modalActions.innerHTML = `
+            <button type="button" class="action-btn" id="modal-retry-btn">RETRY SUBMISSION</button>
+            <button type="button" class="action-btn action-btn--secondary" id="modal-close-btn">DISMISS</button>
+          `;
+          modalActions.querySelector('#modal-retry-btn').addEventListener('click', () => {
+            modal.hidden = true;
+            form.requestSubmit();
+          });
+          modalActions.querySelector('#modal-close-btn').addEventListener('click', () => {
+            modal.hidden = true;
+          });
+          modal.hidden = false;
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (isSubmitting) return;
+          clearValidationError();
+
+          const location = locationInput.value.trim();
+          const description = descriptionInput.value.trim();
+
+          if (!selectedCategory) {
+            showValidationError('Please select an Issue Category.');
+            return;
+          }
+          if (!selectedWing) {
+            showValidationError('Please select a Wing (A, B, or C).');
+            return;
+          }
+          if (!location) {
+            showValidationError('Please enter the Location (Floor and classroom).');
+            locationInput.focus();
+            return;
+          }
+          if (!description) {
+            showValidationError('Please describe the issue clearly.');
+            descriptionInput.focus();
+            return;
+          }
+          if (!selectedUrgency) {
+            showValidationError('Please select an Urgency rating from 1 to 10.');
+            return;
+          }
+
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'TRANSMITTING SIGNAL...';
+
+          try {
+            const created = await api.createReport({
+              userId: user.id,
+              category: selectedCategory,
+              wing: selectedWing,
+              location,
+              description,
+              urgency: selectedUrgency,
+              photoFile: selectedPhoto,
+            });
+            resetWholeForm();
+            openSuccessModal(created.id);
+          } catch (err) {
+            openFailureModal(err.message);
+          } finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'SUBMIT INCIDENT ↗';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
